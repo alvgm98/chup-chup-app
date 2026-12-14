@@ -1,0 +1,99 @@
+# Chup Chup 2 · plan de trabajo
+
+Este es el plan que sigue Claude Code para construir la app. Las reglas del proyecto están en `CLAUDE.md`.
+
+## Cómo usar este plan
+
+- Al empezar una sesión, lee este archivo y sigue con **la primera fase sin marcar**. No empieces otra hasta terminarla.
+- **Lo técnico lo decides tú.** El modelo de datos, la arquitectura, el SQL, las migraciones, la carga de recetas y el código no se consultan al usuario:
+  decide con criterio, compruébalo tú mismo y deja constancia en el «Registro». Al usuario solo le importan el resultado y la interfaz.
+- **El usuario solo interviene en dos cosas**, marcadas con ⛔:
+  - **Preguntas de producto**: qué tipo de app quiere. Hazlas con la herramienta de preguntas (`AskUserQuestion`), de pocas en pocas,
+    cada una con 2 a 4 opciones sugeridas y la recomendada primero. Nunca preguntas técnicas.
+  - **Aprobación visual**: direcciones, pantallas y sistema de diseño.
+  En una ⛔ espera su respuesta antes de seguir. Fuera de ellas, no te pares a pedir permiso.
+- Al terminar una fase: marca `[x]` en sus tareas, apunta en el «Registro» lo decidido y lo pendiente, haz commit y push,
+  y **sigue con la siguiente fase sin esperar**, salvo que empiece con una ⛔. Este archivo y el «Registro» son la memoria entre sesiones:
+  si la sesión se corta o se compacta, basta con «sigue el plan» para retomarlo.
+- Si una decisión de producto o de diseño posterior deja algo del plan sin sentido, cambia el plan y apúntalo en el «Registro».
+- Si te falta una herramienta (MCP de Supabase o Vercel, el skill Impeccable), díselo al usuario: no busques atajos.
+- Que el usuario no revise lo técnico no relaja las reglas de `CLAUDE.md`: nada fuera del prefijo `cc_`, migraciones siempre por archivo y copiadas en `tandem-app`,
+  RLS en todo. Antes de aplicar una migración, repásala tú buscando cualquier cosa que toque otras apps.
+
+## Fase 0 · Requisitos (los hace el usuario)
+
+- [ ] Esta carpeta es un repo git conectado a GitHub `alvgm98/chup-chup-app`.
+- [ ] Impeccable instalado (`/plugin marketplace add pbakaus/impeccable` y `/plugin install impeccable@impeccable`).
+- [ ] MCP de Supabase limitado al proyecto `tandem` y MCP de Vercel, con sesión iniciada (`/mcp`).
+
+Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
+
+## Fase 1 · Qué app queremos
+
+- ⛔ **Preguntas de producto** (con `AskUserQuestion`, opciones sugeridas). Parte de lo que ya dice `CLAUDE.md` y pregunta solo lo que cambie la app. Por ejemplo:
+  - Momentos del día que usamos (desayuno, comida, merienda, cena, picoteo…) y si el cuadrante se piensa por semana o por mes.
+  - Cómo se añade una comida al cuadrante y qué pasa con las sobras («comida con lo que sobró del gyros»).
+  - Qué queremos ver de macros: solo kcal, macros completos, objetivos, comparar con la pareja o no.
+  - Cómo se usa la lista en el súper: un solo súper o varios, orden por pasillos, qué significa marcar.
+  - Qué es lo primero que hay que ver al abrir la app.
+  - Si se siguen añadiendo recetas a mano, pegando una receta para que Claude la pase, o las dos cosas.
+- [ ] Resume las respuestas en `PRODUCTO.md` y enlázalo desde `CLAUDE.md`. Es la referencia de producto para todo lo demás.
+
+## Fase 2 · Modelo de datos y carga de recetas (sin el usuario)
+
+- [ ] Inspecciona la estructura del proyecto `tandem` (nunca datos de otras apps) y cómo resuelve Tandem la pareja (`profiles`, `private.my_partner_id`).
+- [ ] Diseña y aplica las tablas `cc_` según `CLAUDE.md` y `PRODUCTO.md`, con RLS. Guarda la migración en `supabase/migrations/` y cópiala en `alvgm98/tandem-app`.
+- [ ] Genera los tipos TypeScript de las tablas `cc_`.
+- [ ] Migra las 16 recetas de `alvgm98/chup-chup` (clónalo fuera de este repo; no cambies nada de él): catálogo de ingredientes unificado con macros por 100 g,
+  fuente y equivalencias de unidad; pasos por fases (lo del día antes o con horas de antelación en su fase); variantes, grupos, temporizadores y consejos; fotos a Storage.
+- [ ] Comprueba tú mismo los macros calculados frente a los que tenía cada Markdown. Investiga y corrige cualquier diferencia de más del 10 %, y apunta en el «Registro» las que se queden.
+- [ ] Explica al usuario en cuatro líneas, sin tecnicismos, qué ha quedado montado.
+
+## Fase 3 · Dirección visual
+
+- ⛔ **Preguntas de diseño** (con `AskUserQuestion`): qué no le gusta de la web actual, qué sensación quiere (cálida, sobria, juguetona…), claro, oscuro o los dos,
+  y si tiene referencias (capturas o enlaces) que quiera pasar.
+- [ ] Con `/impeccable shape`, propón 2 o 3 direcciones distintas (tipografía, color, densidad) como prototipos HTML en `design/direcciones/`, todas con la misma
+  pantalla de receta y datos reales de `cc_`. Contexto: uso diario en el móvil (Android, PWA), cocinando con las manos ocupadas y en el súper; nada que parezca hecho con IA.
+- ⛔ **Aprobación visual:** el usuario elige una dirección (o pide mezclar o repetir).
+
+## Fase 4 · Pantallas
+
+- [ ] Con `/impeccable shape` y la dirección elegida, prototipos HTML navegables en `design/pantallas/`, móvil primero (400 px), claro y oscuro, con datos reales:
+  Hoy, Semana (cuadrante), Receta, Modo cocina, Lista de la compra, Recetario, Ingredientes, Editor de recetas, Objetivos y resumen de macros, Inicio de sesión.
+  Lo que deba mostrar cada una sale de `PRODUCTO.md`.
+- ⛔ **Aprobación visual:** el usuario revisa las pantallas, de pocas en pocas. Cuando haya que elegir entre dos soluciones de interacción, pregúntalo con `AskUserQuestion`.
+- [ ] `/impeccable critique` sobre todo lo aprobado y aplica las mejoras claras.
+- [ ] Escribe `DESIGN.md` (tokens de color en claro y oscuro, tipografía, espaciado, componentes y reglas de uso) y enlázalo desde `CLAUDE.md`.
+- ⛔ **Aprobación visual:** el usuario aprueba el resultado final. A partir de aquí todo el código sigue `DESIGN.md`.
+
+## Fase 5 · Construir la app (sin el usuario)
+
+Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti en móvil (400 px) y escritorio, claro y oscuro.
+
+- [ ] Base: React + Vite + TypeScript, supabase-js con los tipos `cc_`, inicio de sesión sin registro, navegación, PWA, proyecto nuevo de Vercel conectado al repo.
+  Avisa al usuario de que añada la URL de Vercel a las Redirect URLs del proyecto `tandem` en Supabase (Authentication → URL Configuration).
+- [ ] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
+- [ ] Ingredientes y editor de recetas (macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador).
+- [ ] Cuadrante: Hoy y Semana.
+- [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
+- [ ] Objetivos y resumen de macros.
+- [ ] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
+
+## Fase 6 · Auditoría y pulido
+
+- [ ] `/impeccable audit` en móvil y escritorio, claro y oscuro: accesibilidad, contraste, tamaños táctiles, estados vacíos, de carga y de error, coherencia con `DESIGN.md`.
+- [ ] Arregla lo técnico directamente.
+- ⛔ **Aprobación visual:** los cambios que se vean (`/impeccable polish`), con capturas de antes y después.
+
+## Fase 7 · Relevo de la web antigua
+
+- ⛔ **Pregunta de producto:** confirma que la app nueva ya cubre todo lo que se usaba de la web antigua. Es lo único que se publica fuera de este repo: no lo hagas sin su sí.
+- [ ] En `alvgm98/chup-chup`: la web publicada pasa a redirigir a la app nueva (cada receta a su equivalente) y el README avisa de que el repo queda archivado.
+- [ ] Recuerda al usuario archivar el repo en GitHub y actualizar las instrucciones del proyecto Chup Chup en claude.ai.
+
+## Registro
+
+Decisiones y pendientes de cada fase, para la sesión siguiente.
+
+- (vacío)

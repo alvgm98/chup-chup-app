@@ -4,11 +4,16 @@ App de recetas, cuadrante de comidas y lista de la compra para dos personas (el 
 Sustituye a la web antigua (repo `alvgm98/chup-chup`, publicada en https://alvgm98.github.io/chup-chup/),
 que era un recetario estático en Markdown. Las recetas de allí se migrarán a esta app.
 
+## Plan de trabajo
+
+El desarrollo sigue `PLAN.md`: al empezar cada sesión, léelo y continúa con la primera fase sin marcar, respetando sus paradas.
+
 ## Stack
 
 - React + Vite + TypeScript. PWA (instalable en el móvil, usable con mala cobertura en el súper).
 - Desplegada en Vercel desde la rama `main`.
 - Datos y autenticación en Supabase (ver «Datos»).
+- **Móvil primero.** La app se piensa, diseña y prueba para el móvil (Android, PWA instalada, ~400 px, uso con una mano). El escritorio es secundario: solo tiene que verse y funcionar bien.
 - Interfaz en **español de España**: textos, fechas (lunes como primer día de la semana), números (`1,5`), unidades métricas.
 
 ## Datos: Supabase compartido
@@ -35,7 +40,7 @@ Proyecto Supabase **«tandem»** (ref `uhflxccisnlwdlsihhrh`). Es compartido con
 ## Cómo trabajamos
 
 - **Diseño antes de programar.** Pantallas y flujos se piensan y se enseñan antes de escribir código.
-- **Propuesta antes de cambios grandes.** Explica en pocas líneas qué harías y espera el visto bueno. Lo pequeño, hazlo directamente.
+- **Lo técnico lo decide Claude** (modelo de datos, arquitectura, código) sin pedir permiso. Al usuario solo se le consultan el producto (preguntas con opciones sugeridas) y lo visual.
 - **Commits directamente en `main`**, con mensaje en español, en imperativo y concreto (`Añade el cuadrante semanal`).
 - **Tras cada push, comprueba que el despliegue de Vercel queda en READY.** Si falla, mira el log del build y arréglalo antes de dar nada por terminado.
 - Prueba en móvil (400 px) y escritorio, claro y oscuro, y manda una captura del resultado cuando cambie algo visible.
