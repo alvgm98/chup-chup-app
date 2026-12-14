@@ -41,13 +41,13 @@ Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
 
 ## Fase 2 · Modelo de datos y carga de recetas (sin el usuario)
 
-- [ ] Inspecciona la estructura del proyecto `tandem` (nunca datos de otras apps) y cómo resuelve Tandem la pareja (`profiles`, `private.my_partner_id`).
-- [ ] Diseña y aplica las tablas `cc_` según `CLAUDE.md` y `PRODUCTO.md`, con RLS. Guarda la migración en `supabase/migrations/` y cópiala en `alvgm98/tandem-app`.
-- [ ] Genera los tipos TypeScript de las tablas `cc_`.
-- [ ] Migra las 16 recetas de `alvgm98/chup-chup` (clónalo fuera de este repo; no cambies nada de él): catálogo de ingredientes unificado con macros por 100 g,
+- [x] Inspecciona la estructura del proyecto `tandem` (nunca datos de otras apps) y cómo resuelve Tandem la pareja (`profiles`, `private.my_partner_id`).
+- [x] Diseña y aplica las tablas `cc_` según `CLAUDE.md` y `PRODUCTO.md`, con RLS. Guarda la migración en `supabase/migrations/` y cópiala en `alvgm98/tandem-app`.
+- [x] Genera los tipos TypeScript de las tablas `cc_`.
+- [x] Migra las 16 recetas de `alvgm98/chup-chup` (clónalo fuera de este repo; no cambies nada de él): catálogo de ingredientes unificado con macros por 100 g,
   fuente y equivalencias de unidad; pasos por fases (lo del día antes o con horas de antelación en su fase); variantes, grupos, temporizadores y consejos; fotos a Storage.
-- [ ] Comprueba tú mismo los macros calculados frente a los que tenía cada Markdown. Investiga y corrige cualquier diferencia de más del 10 %, y apunta en el «Registro» las que se queden.
-- [ ] Explica al usuario en cuatro líneas, sin tecnicismos, qué ha quedado montado.
+- [x] Comprueba tú mismo los macros calculados frente a los que tenía cada Markdown. Investiga y corrige cualquier diferencia de más del 10 %, y apunta en el «Registro» las que se queden.
+- [x] Explica al usuario en cuatro líneas, sin tecnicismos, qué ha quedado montado.
 
 ## Fase 3 · Dirección visual
 
@@ -100,3 +100,22 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
   `gh` y Python no están instalados; git y Node 24 sí, con acceso a `chup-chup` y `tandem-app`.
 - **Fase 1 (14-12-2026):** respuestas en `PRODUCTO.md`. Cambios al plan por ellas: no hay objetivos de kcal (la pantalla pasa a «Resumen de lo comido»);
   las recetas nuevas solo entran a través de Claude, así que el «Editor de recetas» pasa a «Retoques de receta»; se añaden los avisos (víspera y temporizadores) a la fase 5.
+- **Fase 2 (14-12-2026):** migraciones en `supabase/migrations/` (esquema, catálogo, recetas y un arreglo de la burrata), aplicadas en `tandem` y copiadas en `tandem-app`.
+  - **Pareja:** hogar propio (`cc_hogares`, `cc_miembros`) en vez de `profiles.partner_id`, que son datos de Tandem. Álvaro y Chon en «Casa»; la cuenta «Prueba» en «Pruebas».
+    Se dieron de alta por SQL directo, no por migración, para no dejar cuentas en el repo. Las comidas son visibles para todo el hogar en la base de datos;
+    la app filtra por comensal y cada uno ve solo sus números.
+  - **Recetas:** entran y se cambian con `cc_guardar_receta(jsonb)` (una migración por receta nueva); `cc_receta_json(slug)` la devuelve en el mismo formato.
+    Menciones en los pasos como `[texto|clave]`. Macros por ración (o por unidad entera con `rinde`) en la vista `cc_variantes_macros`, calculados desde el catálogo.
+  - **Catálogo:** 112 ingredientes, tiendas Mercadona (19 pasillos), Frutería y Carnicería. La API de BEDCA devolvía respuestas vacías, así que los frescos van con USDA.
+    Algunos datos de mercaapi traían errores; se corrigieron con la comprobación de kcal y queda anotado en `fuente_detalle`.
+  - **Tipos:** `src/lib/tipos-db.ts`, filtrados a lo `cc_` con `scripts/tipos-cc.mjs`.
+  - **Asesor de seguridad:** `cc_es_miembro` y `cc_mi_hogar` son security definer y los puede llamar cualquiera con sesión. Aceptado: solo devuelven datos de quien llama.
+  - **Macros frente a la web antigua:** corregido el peso de la burrata (150 g escurrida, no 250 g). Diferencias de más del 10 % que se quedan, porque la fuente nueva es mejor:
+    carrilladas +16 % kcal y +29 % proteínas (etiqueta de la carrillada ibérica de Mercadona); salchichas +17/19 % proteínas y −14 % hidratos con patatas
+    (cerdo de USDA, no hay etiqueta de salchicha fresca; hidratos sin fibra), kcal dentro del 3 %; noodles de gambas −17 % proteínas y −15 % grasas
+    (gambas Hacendado con 14 g de proteína; las yemas cuentan como huevo entero); wellington +11 % proteínas y +13 % hidratos (láminas de hojaldre de 260 g);
+    gyros al horno −18 % hidratos (el dato antiguo no cuadraba con la versión airfryer); pizza de pepperoni y de gorgonzola con ricotta −11 % proteínas
+    (mozzarella rallada Hacendado con 21 g); tzatziki −17 % hidratos (1 g de diferencia).
+  - **Pendiente para la fase 5:** Realtime de las tablas `cc_` de listas y comidas, bucket `cc_fotos` (las recetas antiguas no tienen fotos) y avisos.
+    No hay pg_cron en el proyecto y no se activa (es compartido): la víspera, con Vercel Cron; los temporizadores con el móvil bloqueado, por decidir.
+  - Aún no hay proyecto de Vercel (se crea en la fase 5), así que estos commits no despliegan nada.
