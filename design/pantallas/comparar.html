@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chup Chup · primera tanda de pantallas</title>
+<style>
+body{margin:0;padding:20px;background:#ececea;font:14px/1.4 system-ui,sans-serif;color:#1b1b1f}
+.fila{display:flex;gap:20px}
+figure{margin:0}
+figcaption{margin-bottom:8px;font-weight:600}
+iframe{display:block;width:400px;height:860px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<div class="fila">
+  <figure><figcaption>Hoy</figcaption><iframe src="index.html?tema=claro#hoy"></iframe></figure>
+  <figure><figcaption>Semana</figcaption><iframe src="index.html?tema=claro#semana"></iframe></figure>
+  <figure><figcaption>Recetas</figcaption><iframe src="index.html?tema=oscuro#recetas"></iframe></figure>
+  <figure><figcaption>Receta</figcaption><iframe src="index.html?tema=claro#receta-gyros-de-pollo"></iframe></figure>
+  <figure><figcaption>Modo cocina</figcaption><iframe src="index.html?tema=oscuro#cocinar-gyros-de-pollo"></iframe></figure>
+</div>
+</body>
+</html>
