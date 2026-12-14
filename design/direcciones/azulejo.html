@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Azulejo · Gyros de pollo · Chup Chup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Young+Serif&display=swap">
+<script src="datos.js"></script>
+<script>CC.tema()</script>
+<style>
+[data-tema=claro]{--fondo:#fff;--azulejo:#f4f6f9;--brillo:rgba(255,255,255,.9);--junta:#d7dde7;--tinta:#111a30;--suave:#4c576e;--cobalto:#2441b4;--sobre-cobalto:#fff;--velo:#ebeffb;--sombra:rgba(17,26,48,.16);color-scheme:light}
+[data-tema=oscuro]{--fondo:#0c1222;--azulejo:#131b31;--brillo:rgba(255,255,255,.06);--junta:#27324e;--tinta:#e8edf8;--suave:#a4aec5;--cobalto:#a6b8ff;--sobre-cobalto:#0c1222;--velo:#18234a;--sombra:rgba(0,0,0,.45);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--cobalto);color:var(--sobre-cobalto)}
+:focus-visible{outline:2px solid var(--cobalto);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.serif{font-family:"Young Serif",Georgia,serif;font-weight:400}
+
+.pantalla{max-width:560px;margin:0 auto;padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+
+/* Sin foto: la pared de azulejo de la cocina, con el nombre en un rótulo */
+.pared{position:relative;display:flex;flex-direction:column;height:212px}
+.pared .despiece{position:absolute;inset:0;width:100%;height:100%;display:block}
+.j{fill:var(--junta)}.a{fill:var(--azulejo)}.b{fill:var(--brillo)}
+.barra{position:relative;display:flex;gap:8px;padding:12px}
+.barra .hueco{flex:1}
+.icono{display:grid;place-items:center;width:46px;height:46px;border-radius:3px;background:var(--fondo);color:var(--cobalto);box-shadow:0 0 0 1px var(--junta),0 1px 2px var(--sombra);text-decoration:none}
+.rotulo{position:relative;margin:auto 32px 28px;align-self:center;padding:14px 22px 16px;max-width:calc(100% - 64px);background:var(--fondo);border-radius:3px;text-align:center;box-shadow:inset 0 0 0 4px var(--fondo),inset 0 0 0 6px var(--cobalto),0 0 0 1px var(--junta),0 2px 4px var(--sombra)}
+.rotulo h1{font-size:29px;line-height:1.1;color:var(--cobalto);text-wrap:balance}
+
+#receta{padding:0 20px}
+.descripcion{margin-top:18px;color:var(--suave);text-wrap:pretty}
+
+/* Variantes como pestañas */
+.pestanas{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-bottom:1px solid var(--junta)}
+.pestanas button{position:relative;min-height:50px;font-weight:600;color:var(--suave);text-align:center}
+.pestanas [aria-pressed=true]{color:var(--cobalto)}
+.pestanas [aria-pressed=true]::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;height:3px;border-radius:3px 3px 0 0;background:var(--cobalto)}
+
+/* Filas de datos, separadas como juntas de azulejo */
+.fila{display:grid;border-bottom:1px solid var(--junta)}
+.fila>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 6px;text-align:center}
+.fila>div+div{border-left:1px solid var(--junta)}
+.fila strong{font-size:18px;font-weight:600;line-height:1.25;font-variant-numeric:tabular-nums}
+.fila span{font-size:13px;color:var(--suave)}
+.fila-3{grid-template-columns:1.15fr 1fr 1.35fr}
+.fila-4{grid-template-columns:repeat(4,1fr)}
+.paso-a-paso{display:flex;align-items:center;gap:2px}
+.paso-a-paso button{display:grid;place-items:center;width:40px;height:40px;border-radius:3px;color:var(--cobalto)}
+.paso-a-paso button:disabled{color:var(--junta);cursor:default}
+.paso-a-paso strong{min-width:1.6em}
+.desglose{padding:10px 0 0;font-size:14px;color:var(--suave);text-align:center;text-wrap:balance}
+.cab-macros{margin-top:22px;font-size:14px;color:var(--suave)}
+.macros{border-top:1px solid var(--junta)}
+
+.seccion{margin-top:40px}
+.titulo-seccion{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--junta)}
+h2{font-size:25px;line-height:1.15}
+.titulo-seccion span{font-size:14px;color:var(--suave)}
+.grupo{padding:22px 0 8px;font-size:15px;font-weight:700;color:var(--cobalto);border-bottom:1px solid var(--junta)}
+
+/* Ingredientes en despiece: cantidad | ingrediente */
+.ing{display:grid;grid-template-columns:76px 1fr;width:100%;min-height:46px;border-bottom:1px solid var(--junta);transition:background-color .15s ease-out}
+.cant{padding:11px 12px 11px 0;border-right:1px solid var(--junta);font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.cant.gusto{font-weight:400;color:var(--suave)}
+.nom{padding:11px 0 11px 12px}
+.nom em{font-style:normal;color:var(--suave)}
+.ing[aria-pressed=true]{background:var(--velo)}
+.ing[aria-pressed=true] .nom{text-decoration:line-through;text-decoration-color:var(--cobalto);text-decoration-thickness:2px;color:var(--suave)}
+
+/* Pasos numerados como los azulejos de los portales */
+.fase{display:flex;align-items:center;gap:12px;margin-top:28px;font-size:19px}
+.fase::after{content:"";flex:1;height:1px;background:var(--junta)}
+.paso{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:14px 0}
+.portal{display:grid;place-items:center;width:44px;height:44px;border-radius:3px;background:var(--fondo);color:var(--cobalto);font-family:"Young Serif",Georgia,serif;font-size:19px;box-shadow:inset 0 0 0 3px var(--fondo),inset 0 0 0 5px var(--cobalto),0 0 0 1px var(--junta);transition:background-color .15s ease-out}
+.portal[aria-pressed=true]{background:var(--cobalto);color:var(--sobre-cobalto);box-shadow:inset 0 0 0 3px var(--cobalto),inset 0 0 0 5px var(--sobre-cobalto),0 0 0 1px var(--cobalto)}
+.cuerpo>p{font-size:16.5px;line-height:1.55;text-wrap:pretty}
+.paso.hecho .cuerpo>p{color:var(--suave)}
+.mencion{font-weight:600;color:var(--cobalto)}
+.consejo{margin-top:6px;font-size:15px!important;color:var(--suave)}
+.consejo strong{font-weight:700;color:var(--cobalto)}
+.tempo{display:inline-flex;align-items:center;gap:6px;min-height:40px;margin-top:8px;padding:0 12px 0 9px;border-radius:3px;color:var(--cobalto);font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px var(--junta)}
+
+/* Notas */
+.notas div{padding:14px 0;border-bottom:1px solid var(--junta)}
+.notas dt{font-size:14px;font-weight:700;color:var(--cobalto)}
+.notas dd{margin-top:2px;text-wrap:pretty}
+
+.etiquetas{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:28px;font-size:15px}
+.etiquetas a{color:var(--cobalto);font-weight:600;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.pie{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--fondo);box-shadow:0 -1px 0 var(--junta)}
+.pie-dentro{display:flex;gap:10px;max-width:520px;margin:0 auto}
+.primario{flex:1;min-height:54px;border-radius:3px;background:var(--cobalto);color:var(--sobre-cobalto);font-size:17px;font-weight:700;text-align:center}
+.secundario{display:grid;place-items:center;width:54px;min-height:54px;border-radius:3px;color:var(--cobalto);box-shadow:inset 0 0 0 1px var(--junta)}
+.primario:active,.secundario:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <header class="pared">
+    <svg class="despiece" aria-hidden="true">
+      <defs>
+        <pattern id="metro" width="64" height="64" patternUnits="userSpaceOnUse">
+          <rect class="j" width="64" height="64"/>
+          <rect class="a" x="1" y="1" width="62" height="30" rx="1.5"/>
+          <rect class="a" x="-31" y="33" width="62" height="30" rx="1.5"/>
+          <rect class="a" x="33" y="33" width="62" height="30" rx="1.5"/>
+          <rect class="b" x="4" y="3" width="56" height="1.5" rx=".75"/>
+          <rect class="b" x="-28" y="35" width="56" height="1.5" rx=".75"/>
+          <rect class="b" x="36" y="35" width="56" height="1.5" rx=".75"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#metro)"/>
+    </svg>
+    <nav class="barra" aria-label="Receta">
+      <a class="icono" href="index.html" aria-label="Volver a las direcciones" data-icono="volver"></a>
+      <span class="hueco"></span>
+      <button class="icono" aria-label="Retocar la receta" data-icono="lapiz"></button>
+    </nav>
+    <div class="rotulo"><h1 class="serif" id="titulo"></h1></div>
+  </header>
+  <main id="receta"></main>
+</div>
+<div class="pie"><div class="pie-dentro">
+  <button class="secundario" aria-label="Añadir al cuadrante" data-icono="cuadrante"></button>
+  <button class="primario">Empezar a cocinar</button>
+</div></div>
+
+<script>
+const { esc, texto, icono } = CC;
+document.getElementById('titulo').textContent = CC.RECETA.titulo;
+CC.app((V) => `
+  <p class="descripcion">${esc(V.R.descripcion)}</p>
+
+  <div class="pestanas" role="group" aria-label="Cómo hacerlo">
+    ${V.R.variantes.map((x) => `<button data-accion="variante" data-valor="${x.slug}" aria-pressed="${x.slug === V.est.variante}">${esc(x.nombre)}</button>`).join('')}
+  </div>
+
+  <div class="fila fila-3">
+    <div><strong>${V.total}</strong><span>en total</span></div>
+    <div><strong>${V.dificultad}</strong><span>dificultad</span></div>
+    <div>
+      <div class="paso-a-paso">
+        <button data-accion="menos" aria-label="Una ración menos"${V.est.raciones <= 1 ? ' disabled' : ''}>${icono('menos')}</button>
+        <strong aria-live="polite">${V.est.raciones}</strong>
+        <button data-accion="mas" aria-label="Una ración más"${V.est.raciones >= V.max ? ' disabled' : ''}>${icono('mas')}</button>
+      </div>
+      <span>${V.est.raciones === 1 ? 'ración' : 'raciones'}</span>
+    </div>
+  </div>
+  <p class="desglose">${V.desglose}</p>
+
+  <p class="cab-macros">Por ración, aproximado</p>
+  <div class="fila fila-4 macros">
+    ${V.macros.map((m) => `<div><strong>${m.valor}${m.unidad ? ' ' + m.unidad : ''}</strong><span>${m.nombre}</span></div>`).join('')}
+  </div>
+
+  <section class="seccion">
+    <div class="titulo-seccion"><h2 class="serif">Ingredientes</h2><span>para ${V.racionesTexto}</span></div>
+    ${V.grupos.map((g) => `
+      ${g.grupo ? `<h3 class="grupo">${esc(g.grupo)}</h3>` : ''}
+      <ul>${g.lineas.map((l) => `
+        <li><button class="ing" data-accion="ing" data-valor="${l.i}" aria-pressed="${l.hecho}">
+          <span class="cant${l.alGusto ? ' gusto' : ''}">${l.cant}</span>
+          <span class="nom">${esc(l.nom)}${l.nota ? ` <em>${esc(l.nota)}</em>` : ''}</span>
+        </button></li>`).join('')}
+      </ul>`).join('')}
+  </section>
+
+  <section class="seccion">
+    <div class="titulo-seccion"><h2 class="serif">Pasos</h2></div>
+    ${V.fases.map((f) => `
+      <h3 class="fase serif">${f.nombre}</h3>
+      <ol>${f.pasos.map((p) => `
+        <li class="paso${p.hecho ? ' hecho' : ''}">
+          <button class="portal" data-accion="paso" data-valor="${p.i}" aria-pressed="${p.hecho}" aria-label="Paso ${p.n}: marcar como hecho">${p.n}</button>
+          <div class="cuerpo">
+            <p>${texto(p.texto, (t) => `<span class="mencion">${t}</span>`)}</p>
+            ${p.consejo ? `<p class="consejo"><strong>${esc(p.consejo.etiqueta)}:</strong> ${esc(p.consejo.texto)}</p>` : ''}
+            ${p.tiempo ? `<button class="tempo" aria-label="Temporizador de ${p.tiempo}">${icono('reloj')}${p.tiempo}</button>` : ''}
+          </div>
+        </li>`).join('')}
+      </ol>`).join('')}
+  </section>
+
+  <section class="seccion notas">
+    <div class="titulo-seccion"><h2 class="serif">Notas</h2></div>
+    <dl>${V.notas.map((n) => `<div><dt>${CC.ETIQUETAS[n.etiqueta]}</dt><dd>${esc(n.texto)}</dd></div>`).join('')}</dl>
+  </section>
+
+  <p class="etiquetas">${V.etiquetas.map((t) => `<a href="#">${esc(t)}</a>`).join('')}</p>
+`, { maxRaciones: 12 });
+</script>
+</body>
+</html>

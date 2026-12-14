@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Hule · Gyros de pollo · Chup Chup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap">
+<script src="datos.js"></script>
+<script>CC.tema()</script>
+<style>
+[data-tema=claro]{--fondo:#fff;--tinta:#1c1a14;--suave:#5c5747;--linea:#e8e4d8;--medio:#fff1a8;--lleno:#ffd60a;--sobre-lleno:#1c1a14;--h-base:#fff;--h-medio:#ffe57a;--h-lleno:#ffd000;--sombra:rgba(28,26,20,.22);color-scheme:light}
+[data-tema=oscuro]{--fondo:#14120d;--tinta:#f4f0e2;--suave:#bcb49f;--linea:#2f2b21;--medio:#3a3313;--lleno:#ffd60a;--sobre-lleno:#14120d;--h-base:#14120d;--h-medio:#5a4d10;--h-lleno:#e6c200;--sombra:rgba(0,0,0,.5);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);font-family:"Lexend",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+::selection{background:var(--lleno);color:var(--sobre-lleno)}
+:focus-visible{outline:3px solid var(--tinta);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+
+.pantalla{max-width:560px;margin:0 auto;padding-bottom:calc(112px + env(safe-area-inset-bottom))}
+
+/* El hule: sin foto, la receta se pone sobre el mantel de la cocina */
+.hule{position:relative;height:136px}
+.hule .tela{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vb{fill:var(--h-base)}.vm{fill:var(--h-medio)}.vl{fill:var(--h-lleno)}
+.barra{position:relative;display:flex;gap:8px;padding:12px}
+.barra .hueco{flex:1}
+.icono{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:var(--fondo);color:var(--tinta);box-shadow:0 1px 3px var(--sombra);text-decoration:none}
+.icono:active{transform:translateY(1px)}
+
+#receta{padding:0 20px}
+h1{margin-top:22px;font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+.descripcion{margin-top:10px;max-width:36ch;color:var(--suave);text-wrap:pretty}
+
+/* Variantes: elegido = cuadro lleno */
+.variantes{display:grid;grid-template-columns:1fr 1fr;margin-top:22px;border:2px solid var(--tinta);border-radius:10px;overflow:hidden}
+.variantes button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:52px;padding:6px 8px;font-size:16px;font-weight:700;text-align:center;white-space:nowrap}
+.variantes button+button{border-left:2px solid var(--tinta)}
+.variantes [aria-pressed=true]{background:var(--lleno);color:var(--sobre-lleno)}
+.variantes [aria-pressed=true]::before{content:"";width:9px;height:9px;background:currentColor;flex:none}
+
+.datos{display:grid;grid-template-columns:1fr auto;gap:24px;margin-top:22px}
+.datos strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.datos .sub{display:block;margin-top:2px;font-size:15px;color:var(--suave);text-wrap:pretty}
+
+/* Raciones: un cuadro del hule por plato en la mesa */
+.raciones{margin-top:22px}
+.raciones-cab{display:flex;justify-content:space-between;align-items:baseline}
+.raciones-cab strong{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.cuadros{display:flex;gap:2px;margin:6px -3px 0}
+.cuadros button{display:grid;place-items:center;width:42px;height:46px}
+.cuadros span{width:36px;height:36px;border:2px solid var(--tinta);border-radius:6px;transition:background-color .15s ease-out}
+.cuadros .lleno span{background:var(--lleno)}
+.cuadros [aria-pressed=true] span{box-shadow:inset 0 0 0 3px var(--lleno),inset 0 0 0 5px var(--sobre-lleno)}
+
+.macros{margin:26px -20px 0;padding:14px 20px 16px;background:var(--medio)}
+.macros p{font-size:15px;color:var(--suave)}
+.macros ul{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:4px}
+.macros strong{display:block;font-size:22px;font-weight:700;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.macros small{font-size:16px;font-weight:700}
+.macros li span{font-size:14px}
+
+.seccion{margin-top:40px}
+.titulo-seccion{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h2{font-size:27px;line-height:1.15;font-weight:700;letter-spacing:-.015em}
+.titulo-seccion span{font-size:15px;color:var(--suave)}
+.grupo{margin-top:24px;padding-bottom:4px;font-size:17px;font-weight:700}
+
+/* Ingredientes */
+.lista-ing li{margin:0 -20px}
+.ing{display:grid;grid-template-columns:24px 86px 1fr;gap:14px;align-items:start;width:100%;min-height:52px;padding:13px 20px;border-bottom:1px solid var(--linea);transition:background-color .15s ease-out}
+.marca{display:grid;place-items:center;width:24px;height:24px;margin-top:-1px;border:2px solid var(--tinta);border-radius:5px}
+.marca .i{width:16px;height:16px;stroke-width:3;opacity:0}
+.cant{font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.cant.gusto{font-weight:400;color:var(--suave)}
+.nom em{font-style:normal;color:var(--suave)}
+.ing[aria-pressed=true]{background:var(--medio)}
+.ing[aria-pressed=true] .marca{background:var(--lleno);color:var(--sobre-lleno)}
+.ing[aria-pressed=true] .marca .i{opacity:1}
+
+/* Pasos: cada fase es una franja del hule */
+.banda{margin:24px -20px 0;padding:10px 20px;background:var(--medio);font-size:18px;font-weight:700}
+.paso{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.paso:last-child{border-bottom:0}
+.num{display:grid;place-items:center;width:44px;height:44px;border:2px solid var(--tinta);border-radius:8px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color .15s ease-out}
+.num[aria-pressed=true]{background:var(--lleno);color:var(--sobre-lleno)}
+.cuerpo>p{font-size:18px;line-height:1.5;text-wrap:pretty}
+.paso.hecho .cuerpo>p{color:var(--suave)}
+.mencion{text-decoration:underline;text-decoration-color:var(--lleno);text-decoration-thickness:4px;text-underline-offset:2px;text-decoration-skip-ink:none}
+.consejo{margin-top:8px;font-size:16px;color:var(--suave);text-wrap:pretty}
+.consejo strong{color:var(--tinta)}
+.fila-tempo{display:flex;justify-content:flex-end;margin-top:10px}
+.tempo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 10px;border-radius:8px;background:var(--medio);font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Notas */
+.notas div{padding:16px 0;border-bottom:1px solid var(--linea)}
+.notas div:last-child{border-bottom:0}
+.notas dt{display:flex;align-items:center;gap:10px;font-weight:700}
+.notas dt::before{content:"";width:12px;height:12px;background:var(--lleno);box-shadow:0 0 0 2px var(--tinta)}
+.notas dd{margin-top:4px;text-wrap:pretty}
+
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}
+.etiquetas a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:2px solid var(--linea);border-radius:8px;font-size:15px;font-weight:700;text-decoration:none}
+
+/* Acción principal al alcance del pulgar */
+.pie{position:fixed;left:0;right:0;bottom:0;padding:12px 20px calc(12px + env(safe-area-inset-bottom));background:var(--fondo);border-top:1px solid var(--linea)}
+.pie-dentro{display:flex;max-width:520px;margin:0 auto}
+.primario{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;border:2px solid var(--tinta);border-radius:10px;background:var(--lleno);color:var(--sobre-lleno);font-size:18px;font-weight:700}
+.primario:active{transform:translateY(1px)}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <header class="hule">
+    <svg class="tela" aria-hidden="true">
+      <defs>
+        <pattern id="vichy" width="32" height="32" patternUnits="userSpaceOnUse">
+          <rect class="vb" width="32" height="32"/>
+          <rect class="vm" width="16" height="32"/>
+          <rect class="vm" width="32" height="16"/>
+          <rect class="vl" width="16" height="16"/>
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#vichy)"/>
+    </svg>
+    <nav class="barra" aria-label="Receta">
+      <a class="icono" href="index.html" aria-label="Volver a las direcciones" data-icono="volver"></a>
+      <span class="hueco"></span>
+      <button class="icono" aria-label="Retocar la receta" data-icono="lapiz"></button>
+      <button class="icono" aria-label="Añadir al cuadrante" data-icono="cuadrante"></button>
+    </nav>
+  </header>
+  <main id="receta"></main>
+</div>
+<div class="pie"><div class="pie-dentro"><button class="primario">Empezar a cocinar</button></div></div>
+
+<script>
+const { esc, texto, icono } = CC;
+CC.app((V) => `
+  <h1>${esc(V.R.titulo)}</h1>
+  <p class="descripcion">${esc(V.R.descripcion)}</p>
+
+  <div class="variantes" role="group" aria-label="Cómo hacerlo">
+    ${V.R.variantes.map((x) => `<button data-accion="variante" data-valor="${x.slug}" aria-pressed="${x.slug === V.est.variante}">${esc(x.nombre)}</button>`).join('')}
+  </div>
+
+  <dl class="datos">
+    <div><dt class="sr">Tiempo</dt><dd><strong>${V.total}</strong><span class="sub">${V.desglose}</span></dd></div>
+    <div><dt class="sr">Dificultad</dt><dd><strong>${V.dificultad}</strong><span class="sub">dificultad</span></dd></div>
+  </dl>
+
+  <div class="raciones">
+    <div class="raciones-cab"><strong>${V.racionesTexto}</strong></div>
+    <div class="cuadros" role="group" aria-label="Raciones">
+      ${Array.from({ length: V.max }, (_, k) => k + 1).map((k) => `<button data-accion="raciones" data-valor="${k}" class="${k <= V.est.raciones ? 'lleno' : ''}" aria-pressed="${k === V.est.raciones}" aria-label="${k} ${k === 1 ? 'ración' : 'raciones'}"><span></span></button>`).join('')}
+    </div>
+  </div>
+
+  <section class="macros" aria-label="Valor nutricional">
+    <p>Por ración, aproximado</p>
+    <ul>${V.macros.map((m) => `<li><strong>${m.valor}${m.unidad ? `<small> ${m.unidad}</small>` : ''}</strong><span>${m.nombre}</span></li>`).join('')}</ul>
+  </section>
+
+  <section class="seccion">
+    <div class="titulo-seccion"><h2>Ingredientes</h2><span>para ${V.racionesTexto}</span></div>
+    ${V.grupos.map((g) => `
+      ${g.grupo ? `<h3 class="grupo">${esc(g.grupo)}</h3>` : ''}
+      <ul class="lista-ing">${g.lineas.map((l) => `
+        <li><button class="ing" data-accion="ing" data-valor="${l.i}" aria-pressed="${l.hecho}">
+          <span class="marca">${icono('check')}</span>
+          <span class="cant${l.alGusto ? ' gusto' : ''}">${l.cant}</span>
+          <span class="nom">${esc(l.nom)}${l.nota ? ` <em>${esc(l.nota)}</em>` : ''}</span>
+        </button></li>`).join('')}
+      </ul>`).join('')}
+  </section>
+
+  <section class="seccion">
+    <div class="titulo-seccion"><h2>Pasos</h2></div>
+    ${V.fases.map((f) => `
+      <h3 class="banda">${f.nombre}</h3>
+      <ol>${f.pasos.map((p) => `
+        <li class="paso${p.hecho ? ' hecho' : ''}">
+          <button class="num" data-accion="paso" data-valor="${p.i}" aria-pressed="${p.hecho}" aria-label="Paso ${p.n}: marcar como hecho">${p.n}</button>
+          <div class="cuerpo">
+            <p>${texto(p.texto, (t) => `<span class="mencion">${t}</span>`)}</p>
+            ${p.consejo ? `<p class="consejo"><strong>${esc(p.consejo.etiqueta)}.</strong> ${esc(p.consejo.texto)}</p>` : ''}
+            ${p.tiempo ? `<div class="fila-tempo"><button class="tempo" aria-label="Temporizador de ${p.tiempo}">${icono('reloj')}${p.tiempo}</button></div>` : ''}
+          </div>
+        </li>`).join('')}
+      </ol>`).join('')}
+  </section>
+
+  <section class="seccion notas">
+    <h2>Notas</h2>
+    <dl>${V.notas.map((n) => `<div><dt>${CC.ETIQUETAS[n.etiqueta]}</dt><dd>${esc(n.texto)}</dd></div>`).join('')}</dl>
+  </section>
+
+  <p class="etiquetas">${V.etiquetas.map((t) => `<a href="#">${esc(t)}</a>`).join('')}</p>
+`);
+</script>
+</body>
+</html>

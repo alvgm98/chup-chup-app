@@ -53,7 +53,7 @@ Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
 
 - ⛔ **Preguntas de diseño** (con `AskUserQuestion`): qué no le gusta de la web actual, qué sensación quiere (cálida, sobria, juguetona…), claro, oscuro o los dos,
   y si tiene referencias (capturas o enlaces) que quiera pasar.
-- [ ] Con `/impeccable shape`, propón 2 o 3 direcciones distintas (tipografía, color, densidad) como prototipos HTML en `design/direcciones/`, todas con la misma
+- [x] Con `/impeccable shape`, propón 2 o 3 direcciones distintas (tipografía, color, densidad) como prototipos HTML en `design/direcciones/`, todas con la misma
   pantalla de receta y datos reales de `cc_`. Contexto: uso diario en el móvil (Android, PWA), cocinando con las manos ocupadas y en el súper; nada que parezca hecho con IA.
 - ⛔ **Aprobación visual:** el usuario elige una dirección (o pide mezclar o repetir).
 
@@ -119,3 +119,8 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
   - **Pendiente para la fase 5:** Realtime de las tablas `cc_` de listas y comidas, bucket `cc_fotos` (las recetas antiguas no tienen fotos) y avisos.
     No hay pg_cron en el proyecto y no se activa (es compartido): la víspera, con Vercel Cron; los temporizadores con el móvil bloqueado, por decidir.
   - Aún no hay proyecto de Vercel (se crea en la fase 5), así que estos commits no despliegan nada.
+- **Fase 3 (14-12-2026):** preguntas de diseño: la web antigua «se ve genérica»; sensación fresca y luminosa; claro y oscuro según el móvil; sin referencias propias.
+  Tres prototipos en `design/direcciones/` con los gyros reales: Hule (cuadros amarillos), Azulejo (blanco y cobalto) y Lo de siempre (app de recetas al uso).
+  También publicados como artefacto privado para verlos en el móvil. **Elegida: «Lo de siempre»**, con las apps de Google (Material You), Samsung Food y Paprika
+  como listón de acabado; queda como compromiso de marca en `PRODUCT.md`. Impeccable pidió un `PRODUCT.md` (en inglés por esquema, resume `PRODUCTO.md`, que sigue mandando)
+  y guarda su ficha de pantallas en `.impeccable/surfaces/`.

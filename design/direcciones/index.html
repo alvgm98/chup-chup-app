@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chup Chup · direcciones visuales</title>
+<meta name="claude:search" content="Tres prototipos de dirección visual para una app de recetas en el móvil, con la misma receta de gyros de pollo. Se comparan en claro y oscuro y se puede tocar dentro: variantes, raciones, ingredientes y pasos. Hule de cuadros amarillo, azulejo blanco con azul cobalto y una app de recetas al uso.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#ececea;color:#1b1b1f;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;line-height:1.5;padding:28px 24px 48px}
+h1{font-size:22px;font-weight:700}
+.intro{max-width:70ch;margin-top:6px;color:#55555c}
+.rejilla{display:grid;grid-template-columns:repeat(3,400px);gap:28px;margin-top:24px;justify-content:start}
+.dir h2{font-size:17px;font-weight:700}
+.dir p{min-height:4.5em;margin-top:2px;color:#55555c}
+.dir a{color:inherit}
+iframe{display:block;width:400px;height:860px;margin-top:14px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+@media (max-width:1300px){.rejilla{grid-template-columns:minmax(0,400px)}}
+.abrir{display:none}
+@media (max-width:900px){iframe{display:none}.abrir{display:flex;align-items:center;min-height:48px;margin-top:10px;padding:0 16px;border-radius:12px;background:#1b1b1f;color:#fff!important;font-weight:600;text-decoration:none}.dir p{min-height:0}.dir+.dir{margin-top:8px}}
+</style>
+</head>
+<body>
+<h1>Chup Chup · tres direcciones visuales</h1>
+<p class="intro">La misma receta, con los datos reales de gyros de pollo, en las tres direcciones. Arriba en claro y abajo en oscuro; en el móvil, cada una se abre a pantalla completa con el tema del sistema. Se puede tocar: cambia de variante y de raciones, y marca ingredientes y pasos.</p>
+<div class="rejilla">
+  <section class="dir">
+    <h2><a href="hule.html">A · Hule</a></h2>
+    <p>El hule de cuadros de la mesa de la cocina, en amarillo limón y tres tonos: blanco, medio y lleno. Letra grande para leer desde la encimera.</p>
+    <a class="abrir" href="hule.html">Abrir a pantalla completa</a>
+    <iframe src="hule.html#claro" title="Hule, claro"></iframe>
+    <iframe src="hule.html#oscuro" title="Hule, oscuro"></iframe>
+  </section>
+  <section class="dir">
+    <h2><a href="azulejo.html">B · Azulejo</a></h2>
+    <p>La pared de azulejo blanco y el azul cobalto de la cerámica. Más compacta, con los pasos numerados como los azulejos de los portales.</p>
+    <a class="abrir" href="azulejo.html">Abrir a pantalla completa</a>
+    <iframe src="azulejo.html#claro" title="Azulejo, claro"></iframe>
+    <iframe src="azulejo.html#oscuro" title="Azulejo, oscuro"></iframe>
+  </section>
+  <section class="dir">
+    <h2><a href="lo-de-siempre.html">C · Lo de siempre</a></h2>
+    <p>Una app de recetas al uso, bien hecha: tarjetas redondeadas, acento naranja y la letra del sistema.</p>
+    <a class="abrir" href="lo-de-siempre.html">Abrir a pantalla completa</a>
+    <iframe src="lo-de-siempre.html#claro" title="Lo de siempre, claro"></iframe>
+    <iframe src="lo-de-siempre.html#oscuro" title="Lo de siempre, oscuro"></iframe>
+  </section>
+</div>
+</body>
+</html>

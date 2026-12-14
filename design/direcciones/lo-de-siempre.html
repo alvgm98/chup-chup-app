@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Lo de siempre · Gyros de pollo · Chup Chup</title>
+<script src="datos.js"></script>
+<script>CC.tema()</script>
+<style>
+[data-tema=claro]{--fondo:#fff;--superficie:#f5f5f7;--tinta:#1b1b1f;--suave:#66666f;--linea:#e7e7eb;--acento:#d9480f;--sobre-acento:#fff;--acento-suave:#fff0e8;--sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);color-scheme:light}
+[data-tema=oscuro]{--fondo:#121214;--superficie:#1e1e22;--tinta:#ededf0;--suave:#a5a5ae;--linea:#2d2d33;--acento:#ff7a45;--sobre-acento:#121214;--acento-suave:#3a2218;--sombra:0 1px 2px rgba(0,0,0,.4);color-scheme:dark}
+
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:var(--fondo);color:var(--tinta);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button{background:none;border:0;cursor:pointer;text-align:inherit}
+ul,ol{list-style:none}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.pantalla{max-width:560px;margin:0 auto;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+.barra{display:flex;align-items:center;gap:4px;height:56px;padding:0 8px}
+.barra .hueco{flex:1}
+.icono{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;text-decoration:none}
+
+.foto{display:grid;place-items:center;height:190px;margin:4px 16px 0;border-radius:20px;background:var(--acento-suave);color:var(--acento)}
+.foto .i{width:52px;height:52px;stroke-width:1.5}
+
+#receta{padding:0 16px}
+h1{margin-top:18px;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:-.01em}
+.descripcion{margin-top:6px;color:var(--suave);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:999px;background:var(--superficie);font-size:14px;font-weight:500}
+.chip .i{width:18px;height:18px;color:var(--acento)}
+
+.segmentado{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:18px;padding:4px;border-radius:999px;background:var(--superficie)}
+.segmentado button{min-height:42px;border-radius:999px;font-size:15px;font-weight:600;color:var(--suave);text-align:center}
+.segmentado [aria-pressed=true]{background:var(--fondo);color:var(--tinta);box-shadow:var(--sombra)}
+
+.tarjeta{margin-top:16px;padding:16px;border-radius:16px;background:var(--superficie)}
+.tarjeta h2{font-size:18px;font-weight:700}
+.tarjeta-raciones{display:flex;align-items:center;justify-content:space-between}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--fondo);color:var(--acento);box-shadow:var(--sombra)}
+.stepper strong{min-width:1.5em;font-size:18px;text-align:center;font-variant-numeric:tabular-nums}
+.nutri-cab{display:flex;justify-content:space-between;align-items:baseline}
+.nutri-cab span{font-size:13px;color:var(--suave)}
+.nutri{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.nutri li{padding:10px 4px;border-radius:12px;background:var(--fondo);text-align:center}
+.nutri strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.nutri span{font-size:12px;color:var(--suave)}
+
+.seccion{margin-top:28px}
+.seccion>h2{font-size:21px;font-weight:700}
+.grupo{margin:18px 0 6px;font-size:15px;font-weight:600;color:var(--suave)}
+.ing{display:flex;align-items:flex-start;gap:12px;width:100%;padding:10px 0;border-bottom:1px solid var(--linea)}
+.circulo{display:grid;place-items:center;width:24px;height:24px;flex:none;border:2px solid var(--linea);border-radius:50%}
+.circulo .i{width:14px;height:14px;stroke-width:3;opacity:0}
+.ing[aria-pressed=true] .circulo{border-color:var(--acento);background:var(--acento);color:var(--sobre-acento)}
+.ing[aria-pressed=true] .circulo .i{opacity:1}
+.ing[aria-pressed=true] .texto-ing{color:var(--suave);text-decoration:line-through}
+.texto-ing b{font-weight:700}
+.texto-ing em{font-style:normal;color:var(--suave)}
+
+.fase{margin:22px 0 4px;font-size:15px;font-weight:600;color:var(--acento)}
+.paso{display:flex;gap:14px;padding:12px 0}
+.bola{display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:50%;background:var(--acento-suave);color:var(--acento);font-weight:700;font-size:15px}
+.bola[aria-pressed=true]{background:var(--acento);color:var(--sobre-acento)}
+.paso.hecho p{color:var(--suave)}
+.paso p{text-wrap:pretty}
+.mencion{font-weight:600}
+.consejo{margin-top:6px;font-size:14px;color:var(--suave)}
+.tempo{display:inline-flex;align-items:center;gap:6px;height:34px;margin-top:8px;padding:0 12px;border-radius:999px;background:var(--acento-suave);color:var(--acento);font-size:14px;font-weight:600}
+.tempo .i{width:18px;height:18px}
+
+.nota{display:flex;gap:12px;margin-top:10px;padding:14px;border-radius:16px;background:var(--superficie)}
+.nota .i{color:var(--acento)}
+.nota b{display:block;font-size:14px}
+.nota p{font-size:15px}
+
+.etiquetas{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.etiquetas a{display:inline-flex;align-items:center;height:32px;padding:0 12px;border-radius:999px;background:var(--superficie);font-size:14px;text-decoration:none}
+
+.pie{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(16px + env(safe-area-inset-bottom));pointer-events:none}
+.pie-dentro{display:flex;max-width:528px;margin:0 auto}
+.primario{flex:1;min-height:54px;border-radius:999px;background:var(--acento);color:var(--sobre-acento);font-size:17px;font-weight:700;text-align:center;box-shadow:0 6px 18px rgba(217,72,15,.35);pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="pantalla">
+  <nav class="barra" aria-label="Receta">
+    <a class="icono" href="index.html" aria-label="Volver a las direcciones" data-icono="volver"></a>
+    <span class="hueco"></span>
+    <button class="icono" aria-label="Añadir al cuadrante" data-icono="cuadrante"></button>
+    <button class="icono" aria-label="Retocar la receta" data-icono="lapiz"></button>
+  </nav>
+  <div class="foto" aria-hidden="true" data-icono="cubiertos"></div>
+  <main id="receta"></main>
+</div>
+<div class="pie"><div class="pie-dentro"><button class="primario">Empezar a cocinar</button></div></div>
+
+<script>
+const { esc, texto, icono } = CC;
+CC.app((V) => `
+  <h1>${esc(V.R.titulo)}</h1>
+  <p class="descripcion">${esc(V.R.descripcion)}</p>
+  <div class="chips">
+    <span class="chip">${icono('reloj')}${V.total}</span>
+    <span class="chip">${icono('nivel')}${V.dificultad}</span>
+    <span class="chip">${esc(V.etiquetas[0])}</span>
+  </div>
+
+  <div class="segmentado" role="group" aria-label="Cómo hacerlo">
+    ${V.R.variantes.map((x) => `<button data-accion="variante" data-valor="${x.slug}" aria-pressed="${x.slug === V.est.variante}">${esc(x.nombre)}</button>`).join('')}
+  </div>
+
+  <div class="tarjeta tarjeta-raciones">
+    <h2>Raciones</h2>
+    <div class="stepper">
+      <button data-accion="menos" aria-label="Una ración menos">${icono('menos')}</button>
+      <strong aria-live="polite">${V.est.raciones}</strong>
+      <button data-accion="mas" aria-label="Una ración más">${icono('mas')}</button>
+    </div>
+  </div>
+
+  <div class="tarjeta">
+    <div class="nutri-cab"><h2>Información nutricional</h2><span>por ración</span></div>
+    <ul class="nutri">${V.macros.map((m) => `<li><strong>${m.valor}${m.unidad ? " " + m.unidad : ""}</strong><span>${m.nombre}</span></li>`).join('')}</ul>
+  </div>
+
+  <section class="seccion">
+    <h2>Ingredientes</h2>
+    ${V.grupos.map((g) => `
+      ${g.grupo ? `<h3 class="grupo">${esc(g.grupo)}</h3>` : ''}
+      <ul>${g.lineas.map((l) => `
+        <li><button class="ing" data-accion="ing" data-valor="${l.i}" aria-pressed="${l.hecho}">
+          <span class="circulo">${icono('check')}</span>
+          <span class="texto-ing">${l.alGusto ? '' : `<b>${l.cant}</b> `}${esc(l.nom)}${l.alGusto ? ' <em>al gusto</em>' : ''}${l.nota ? ` <em>(${esc(l.nota)})</em>` : ''}</span>
+        </button></li>`).join('')}
+      </ul>`).join('')}
+  </section>
+
+  <section class="seccion">
+    <h2>Preparación</h2>
+    ${V.fases.map((f) => `
+      <h3 class="fase">${f.nombre}</h3>
+      <ol>${f.pasos.map((p) => `
+        <li class="paso${p.hecho ? ' hecho' : ''}">
+          <button class="bola" data-accion="paso" data-valor="${p.i}" aria-pressed="${p.hecho}" aria-label="Paso ${p.n}: marcar como hecho">${p.n}</button>
+          <div>
+            <p>${texto(p.texto, (t) => `<span class="mencion">${t}</span>`)}</p>
+            ${p.consejo ? `<p class="consejo">${esc(p.consejo.etiqueta)}: ${esc(p.consejo.texto)}</p>` : ''}
+            ${p.tiempo ? `<button class="tempo">${icono('reloj')}${p.tiempo}</button>` : ''}
+          </div>
+        </li>`).join('')}
+      </ol>`).join('')}
+  </section>
+
+  <section class="seccion">
+    <h2>Notas</h2>
+    ${V.notas.map((n) => `<div class="nota">${icono('bombilla')}<div><b>${CC.ETIQUETAS[n.etiqueta]}</b><p>${esc(n.texto)}</p></div></div>`).join('')}
+  </section>
+
+  <p class="etiquetas">${V.etiquetas.map((t) => `<a href="#">${esc(t)}</a>`).join('')}</p>
+`, { maxRaciones: 12 });
+</script>
+</body>
+</html>
