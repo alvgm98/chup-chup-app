@@ -7,6 +7,7 @@ que era un recetario estático en Markdown. Las recetas de allí se migrarán a 
 ## Plan de trabajo
 
 El desarrollo sigue `PLAN.md`: al empezar cada sesión, léelo y continúa con la primera fase sin marcar, respetando sus paradas.
+Qué hace la app y cómo se usa está en `PRODUCTO.md`: en lo de producto, manda sobre este archivo (por ejemplo, de momento no hay objetivos de kcal).
 
 ## Stack
 

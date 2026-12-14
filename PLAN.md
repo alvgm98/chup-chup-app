@@ -22,9 +22,9 @@ Este es el plan que sigue Claude Code para construir la app. Las reglas del proy
 
 ## Fase 0 · Requisitos (los hace el usuario)
 
-- [ ] Esta carpeta es un repo git conectado a GitHub `alvgm98/chup-chup-app`.
-- [ ] Impeccable instalado (`/plugin marketplace add pbakaus/impeccable` y `/plugin install impeccable@impeccable`).
-- [ ] MCP de Supabase limitado al proyecto `tandem` y MCP de Vercel, con sesión iniciada (`/mcp`).
+- [x] Esta carpeta es un repo git conectado a GitHub `alvgm98/chup-chup-app`.
+- [x] Impeccable instalado (`/plugin marketplace add pbakaus/impeccable` y `/plugin install impeccable@impeccable`).
+- [x] MCP de Supabase limitado al proyecto `tandem` y MCP de Vercel, con sesión iniciada (`/mcp`).
 
 Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
 
@@ -37,7 +37,7 @@ Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
   - Cómo se usa la lista en el súper: un solo súper o varios, orden por pasillos, qué significa marcar.
   - Qué es lo primero que hay que ver al abrir la app.
   - Si se siguen añadiendo recetas a mano, pegando una receta para que Claude la pase, o las dos cosas.
-- [ ] Resume las respuestas en `PRODUCTO.md` y enlázalo desde `CLAUDE.md`. Es la referencia de producto para todo lo demás.
+- [x] Resume las respuestas en `PRODUCTO.md` y enlázalo desde `CLAUDE.md`. Es la referencia de producto para todo lo demás.
 
 ## Fase 2 · Modelo de datos y carga de recetas (sin el usuario)
 
@@ -60,7 +60,7 @@ Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
 ## Fase 4 · Pantallas
 
 - [ ] Con `/impeccable shape` y la dirección elegida, prototipos HTML navegables en `design/pantallas/`, móvil primero (400 px), claro y oscuro, con datos reales:
-  Hoy, Semana (cuadrante), Receta, Modo cocina, Lista de la compra, Recetario, Ingredientes, Editor de recetas, Objetivos y resumen de macros, Inicio de sesión.
+  Hoy, Semana (cuadrante), Receta, Modo cocina, Lista de la compra, Recetario, Ingredientes, Retoques de receta, Resumen de lo comido, Inicio de sesión.
   Lo que deba mostrar cada una sale de `PRODUCTO.md`.
 - ⛔ **Aprobación visual:** el usuario revisa las pantallas, de pocas en pocas. Cuando haya que elegir entre dos soluciones de interacción, pregúntalo con `AskUserQuestion`.
 - [ ] `/impeccable critique` sobre todo lo aprobado y aplica las mejoras claras.
@@ -74,10 +74,10 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 - [ ] Base: React + Vite + TypeScript, supabase-js con los tipos `cc_`, inicio de sesión sin registro, navegación, PWA, proyecto nuevo de Vercel conectado al repo.
   Avisa al usuario de que añada la URL de Vercel a las Redirect URLs del proyecto `tandem` en Supabase (Authentication → URL Configuration).
 - [ ] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
-- [ ] Ingredientes y editor de recetas (macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador).
+- [ ] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
 - [ ] Cuadrante: Hoy y Semana.
 - [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
-- [ ] Objetivos y resumen de macros.
+- [ ] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
 - [ ] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
 
 ## Fase 6 · Auditoría y pulido
@@ -96,4 +96,7 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 
 Decisiones y pendientes de cada fase, para la sesión siguiente.
 
-- (vacío)
+- **Fase 0 (14-12-2026):** repo conectado a GitHub, Impeccable instalado, MCP de Supabase (solo `tandem`) y de Vercel (equipo `alvgm98s-projects`) con sesión.
+  `gh` y Python no están instalados; git y Node 24 sí, con acceso a `chup-chup` y `tandem-app`.
+- **Fase 1 (14-12-2026):** respuestas en `PRODUCTO.md`. Cambios al plan por ellas: no hay objetivos de kcal (la pantalla pasa a «Resumen de lo comido»);
+  las recetas nuevas solo entran a través de Claude, así que el «Editor de recetas» pasa a «Retoques de receta»; se añaden los avisos (víspera y temporizadores) a la fase 5.
