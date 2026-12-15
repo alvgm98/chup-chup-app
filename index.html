@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Recetas, cuadrante de comidas y lista de la compra para dos.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Chup Chup</title>
+<script>
+  // Tema antes de pintar, para que no parpadee: el guardado o, si no, el del móvil.
+  (function () {
+    var t = localStorage.getItem('cc-tema') || 'sistema';
+    var oscuro = t === 'oscuro' || (t === 'sistema' && matchMedia('(prefers-color-scheme: dark)').matches);
+    document.documentElement.dataset.tema = oscuro ? 'oscuro' : 'claro';
+    document.querySelector('meta[name=theme-color]').content = oscuro ? '#121214' : '#ffffff';
+  })();
+</script>
+</head>
+<body>
+<div id="app"></div>
+<script type="module" src="/src/main.tsx"></script>
+</body>
+</html>

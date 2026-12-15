@@ -14,7 +14,10 @@ if (texto.trimStart().startsWith('{')) texto = JSON.parse(texto).types;
 // Cada tabla, vista, función o enum es una entrada con 6 espacios de sangría; se quitan las que no son cc_
 const fuera = [];
 let quitando = false;
+let dentro = true; // solo dentro de «export type Database = {…}»; las utilidades del final van tal cual
 const lineas = texto.split('\n').filter((l) => {
+  if (/^type DatabaseWithoutInternals/.test(l)) dentro = false;
+  if (!dentro) return true;
   const clave = l.match(/^ {6}(\w+):/);
   if (clave) {
     quitando = !clave[1].startsWith('cc_');
