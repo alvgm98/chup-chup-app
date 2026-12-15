@@ -68,6 +68,8 @@
     fuera: '<path d="M4 10h16l-1.2-5H5.2zM5 10v9h14v-9M10 19v-5h4v5"/>',
     libre: '<path d="M5 6h14M5 12h14M5 18h9"/>',
     nevera: '<rect x="5.5" y="2.5" width="13" height="19" rx="2.5"/><path d="M5.5 10h13M9 6v1.5M9 13.5v3"/>',
+    camara: '<path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v11H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    ojo: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
     alimento: '<path d="M12 7.5c-1.5-1.2-4.5-1.5-6 1-1.6 2.7-.5 7.5 2 10 1.3 1.3 2.6 1.3 4 .5 1.4.8 2.7.8 4-.5 2.5-2.5 3.6-7.3 2-10-1.5-2.5-4.5-2.2-6-1z"/><path d="M12 7.5c0-2 1-3.5 3-4"/>',
   };
   const ic = (n, c = 'i') => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
@@ -132,6 +134,7 @@
   const YO = 'a';
   const MOMENTOS = [['desayuno', 'Desayuno'], ['almuerzo', 'Almuerzo'], ['comida', 'Comida'], ['merienda', 'Merienda'], ['cena', 'Cena']];
   const NOMBRE_MOMENTO = Object.fromEntries(MOMENTOS);
+  const LA = { desayuno: 'el desayuno', almuerzo: 'el almuerzo', comida: 'la comida', merienda: 'la merienda', cena: 'la cena' };
   const DIAS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   const HOY = 0;
   const fechaDia = (d) => 14 + d;
@@ -195,7 +198,7 @@
   const quedanDe = (c) => sobrasPendientes().find((s) => s === c || (s.receta === c.receta && s.dia === c.dia))?.quedan || 0;
   function destinoSobras(c) {
     const s = PLAN.find((x) => x.tipo === 'sobras' && x.receta === c.receta && x.dia > c.dia);
-    return s ? `la ${NOMBRE_MOMENTO[s.momento].toLowerCase()} del ${DIAS[s.dia].toLowerCase()}` : null;
+    return s ? `${LA[s.momento]} del ${DIAS[s.dia].toLowerCase()}` : null;
   }
 
   // ---------- Estado de la interfaz
@@ -208,6 +211,10 @@
     neveraTexto: '',
     lista: 'semana',
     generar: { dias: [4, 5, 6], tengo: new Set() },
+    anadir: null,
+    nuevo: { nombre: 'hummus', elegida: 0, tienda: 'Mercadona', pasillo: null },
+    tema: 'sistema',
+    avisos: { vispera: true, temporizadores: true },
   };
   function estadoReceta(slug, v, raciones) {
     const r = R[slug];
@@ -259,10 +266,10 @@
       : `<div class="cosa">${dentro}</div>`;
   }
 
-  function momentosHTML(cosasDia, conVacios) {
+  function momentosHTML(cosasDia, conVacios, dia) {
     return MOMENTOS.map(([id, nombre]) => {
       const cosas = cosasDia.filter((c) => c.momento === id);
-      if (!cosas.length) return conVacios ? `<div class="momento vacio"><h3>${nombre}</h3><button class="anadir">${ic('mas')}Añadir</button></div>` : '';
+      if (!cosas.length) return conVacios ? `<div class="momento vacio"><h3>${nombre}</h3><button class="anadir" data-accion="anadir" data-dia="${dia}" data-momento="${id}" data-volver="hoy" aria-label="Añadir ${aEl(id)}">${ic('mas')}Añadir</button></div>` : '';
       return `<div class="momento"><h3>${nombre}</h3><div class="cosas">${cosas.map(cosaHTML).join('')}</div></div>`;
     }).join('');
   }
@@ -279,7 +286,7 @@
       const ps = pasos(r, variante(r, c.variante).slug).filter((p) => p.fase === 'previa');
       if (ps.length) {
         const espera = Math.max(...ps.map((p) => p.temporizador || 0));
-        preparar.push({ icono: 'reloj', t1: `${r.titulo}, para la ${NOMBRE_MOMENTO[c.momento].toLowerCase()}`, t2: `Previa: ${ps.length} ${ps.length > 1 ? 'pasos' : 'paso'}${espera ? `, con ${minutos(espera / 60)} de espera` : ''}`, c, fase: 'previa' });
+        preparar.push({ icono: 'reloj', t1: `${r.titulo}, para ${LA[c.momento]}`, t2: `Previa: ${ps.length} ${ps.length > 1 ? 'pasos' : 'paso'}${espera ? `, con ${minutos(espera / 60)} de espera` : ''}`, c, fase: 'previa' });
       }
     }
     for (const c of PLAN.filter((x) => x.dia === HOY + 1 && x.tipo === 'receta' && mio(x))) {
@@ -293,7 +300,7 @@
 
     return `
       <div class="pantalla">
-        <header class="barra"><span class="hueco"></span><button class="icono" aria-label="Tu cuenta"><span class="avatar a grande">Á</span></button></header>
+        <header class="barra"><span class="hueco"></span><a class="icono" href="#cuenta" aria-label="Tu cuenta"><span class="avatar a grande">Á</span></a></header>
         <div class="cabecera"><h1>Hoy</h1><p>Lunes, 14 de diciembre</p></div>
         <main class="contenido">
           ${preparar.length ? `
@@ -312,7 +319,7 @@
 
           <section class="seccion" aria-labelledby="t-comidas">
             <div class="seccion-cab"><h2 id="t-comidas">Comidas</h2><a href="#semana">Ver la semana</a></div>
-            <div class="tarjeta">${momentosHTML(deHoy, true)}</div>
+            <div class="tarjeta">${momentosHTML(deHoy, true, HOY)}</div>
           </section>
 
           <section class="seccion" aria-labelledby="t-comido">
@@ -347,7 +354,7 @@
           <strong>14 – 20 de diciembre</strong>
           <button class="icono" aria-label="Semana siguiente">${ic('chevron')}</button>
         </div>
-        ${pendientes.length ? `<div class="sobras" role="status">${ic('sobras')}<p><b>Sobras sin colocar</b>${esc(lista(pendientes.map((s) => `${fraccion(s.quedan)} ${s.quedan > 1 ? 'raciones' : 'ración'} de ${R[s.receta].titulo.charAt(0).toLowerCase() + R[s.receta].titulo.slice(1)}, del ${DIAS[s.dia].toLowerCase()}`)))}</p><button class="boton" style="min-height:40px;padding:0 16px;font-size:14px">Colocar</button></div>` : ''}
+        ${pendientes.length ? `<div class="sobras" role="status">${ic('sobras')}<p><b>Sobras sin colocar</b>${esc(lista(pendientes.map((s) => `${fraccion(s.quedan)} ${s.quedan > 1 ? 'raciones' : 'ración'} de ${R[s.receta].titulo.charAt(0).toLowerCase() + R[s.receta].titulo.slice(1)}, del ${DIAS[s.dia].toLowerCase()}`)))}</p><a class="boton" href="#sobras" style="min-height:40px;padding:0 16px;font-size:14px">Colocar</a></div>` : ''}
         <main>
           ${DIAS.map((nombre, d) => {
             const cosas = PLAN.filter((c) => c.dia === d && mio(c));
@@ -358,7 +365,7 @@
                 <div class="dia-cab"><h2 id="dia-${d}">${nombre} ${fechaDia(d)}${d === HOY ? '<span class="hoy">Hoy</span>' : ''}</h2><span class="num">${t.kcal ? '≈ ' + num(t.kcal) + ' kcal' : ''}</span></div>
                 <div class="tarjeta">
                   ${momentosHTML(cosas, false)}
-                  ${vacios.length ? `<div class="huecos"${cosas.length ? ' style="border-top:1px solid var(--linea)"' : ''}>${vacios.map(([, n]) => `<button aria-label="Añadir ${n.toLowerCase()} el ${nombre.toLowerCase()}">${ic('mas')}${n}</button>`).join('')}</div>` : ''}
+                  ${vacios.length ? `<div class="huecos"${cosas.length ? ' style="border-top:1px solid var(--linea)"' : ''}>${vacios.map(([id, n]) => `<button data-accion="anadir" data-dia="${d}" data-momento="${id}" data-volver="semana" aria-label="Añadir ${aEl(id)} del ${nombre.toLowerCase()}">${ic('mas')}${n}</button>`).join('')}</div>` : ''}
                 </div>
               </section>`;
           }).join('')}
@@ -430,8 +437,8 @@
       <div class="pantalla sin-nav receta">
         <header class="barra">
           <a class="icono" href="#recetas" aria-label="Volver a las recetas">${ic('volver')}</a><span class="hueco"></span>
-          <button class="icono" aria-label="Añadir al cuadrante">${ic('cuadrante')}</button>
-          <button class="icono" aria-label="Retocar la receta">${ic('lapiz')}</button>
+          <button class="icono" data-accion="anadir" data-slug="${slug}" data-volver="receta-${slug}" aria-label="Añadir al cuadrante">${ic('cuadrante')}</button>
+          <a class="icono" href="#retocar-${slug}" aria-label="Retocar la receta">${ic('lapiz')}</a>
         </header>
         <div class="foto" aria-hidden="true">${ic('cubiertos')}</div>
         <main class="contenido">
@@ -565,7 +572,7 @@
     const texto = est.ingredientes.texto.trim();
     const q = normal(texto);
     const is = D.catalogo.filter((i) => !q || normal(i.nombre).includes(q));
-    if (!is.length) return `<div class="vacio-lista"><p>Ningún ingrediente con «${esc(texto)}».</p><button class="boton tonal" style="margin-top:14px">${ic('mas')}Dar de alta «${esc(texto)}»</button></div>`;
+    if (!is.length) return `<div class="vacio-lista"><p>Ningún ingrediente con «${esc(texto)}».</p><button class="boton tonal" style="margin-top:14px" data-accion="nuevo" data-valor="${esc(texto)}">${ic('mas')}Dar de alta «${esc(texto)}»</button></div>`;
     return `
       <div class="seccion-cab"><h2>${is.length} ${is.length > 1 ? 'ingredientes' : 'ingrediente'}</h2><span class="suave" style="font-size:14px">kcal por 100 g</span></div>
       <div class="tarjeta">${is.map((i) => `
@@ -832,16 +839,366 @@
       </div>`;
   }
 
+  // ---------- Añadir al cuadrante
+  const frac0 = (x) => (x ? fraccion(x) : '0');
+  const deEl = (m) => (LA[m].startsWith('el ') ? 'del ' + LA[m].slice(3) : 'de ' + LA[m]);
+  const aEl = (m) => (LA[m].startsWith('el ') ? 'al ' + LA[m].slice(3) : 'a ' + LA[m]);
+  const idxMomento = (m) => MOMENTOS.findIndex(([id]) => id === m);
+  const antes = (x, dia, momento) => x.dia < dia || (x.dia === dia && idxMomento(x.momento) < idxMomento(momento));
+  function iniciarAnadir(dia, momento, volver, receta, cuando = !!receta) {
+    est.anadir = {
+      dia, momento, volver, cuando, tipo: 'receta', buscar: '',
+      receta: null, variante: null, para: { a: 1, c: 1 }, cocinas: null,
+      ingrediente: null, cantidad: '', unidad: 'g', texto: '', kcal: '', quien: 'ambos',
+    };
+    if (receta) elegirReceta(receta);
+  }
+  function empezarAnadir(dia, momento, volver, receta) {
+    iniciarAnadir(dia, momento, volver, receta);
+    location.hash = 'anadir';
+  }
+  function elegirReceta(slug) {
+    const s = est.anadir;
+    const r = R[slug];
+    s.receta = slug;
+    s.variante = r.variantes[0].slug;
+    s.para = r.rinde ? { a: 0.5, c: 0.5 } : { a: 1, c: 1 };
+    s.cocinas = r.variantes[0].raciones;
+  }
+  function elegirAlimento(nombre) {
+    const s = est.anadir;
+    const i = CAT[nombre];
+    const ud = i.equivalencias.find((e) => e.unidad === 'ud');
+    s.ingrediente = nombre;
+    s.unidad = ud ? 'ud' : 'g';
+    s.cantidad = ud ? '1' : '100';
+  }
+  const kcalAlimento = (s) => (CAT[s.ingrediente].kcal * gramos(s.ingrediente, parseFloat(String(s.cantidad).replace(',', '.')) || 0, s.unidad)) / 100;
+
+  function anadirResultadosHTML() {
+    const s = est.anadir;
+    const texto = s.buscar.trim();
+    const q = normal(texto);
+    if (s.tipo === 'receta') {
+      const sobras = q ? [] : sobrasPendientes().filter((x) => antes(x, s.dia, s.momento));
+      const rs = D.recetas.filter((r) => !q || normal(r.titulo).includes(q));
+      return `
+        ${sobras.length ? `<section class="seccion" style="margin-top:16px"><div class="seccion-cab"><h2>Sobras sin colocar</h2></div><div class="tarjeta">${sobras.map((x) => `
+          <button class="fila" data-accion="anadir-sobras" data-slug="${x.receta}" data-valor="${x.dia}">
+            <span class="inicial" aria-hidden="true">${ic('sobras')}</span>
+            <span class="texto"><span class="t1" style="display:block">${esc(R[x.receta].titulo)}</span><span class="t2" style="display:block">Quedan ${unidades(R[x.receta], x.quedan)}, ${deEl(x.momento)} del ${DIAS[x.dia].toLowerCase()}</span></span>
+          </button>`).join('')}</div></section>` : ''}
+        <section class="seccion" style="margin-top:16px"><div class="seccion-cab"><h2>Recetas</h2></div>
+          ${rs.length ? `<div class="tarjeta lista-recetas">${rs.map((r) => `
+            <button class="fila" data-accion="anadir-elegir" data-slug="${r.slug}">
+              <span class="inicial" aria-hidden="true">${esc(r.titulo.charAt(0))}</span>
+              <span class="texto"><span class="t1" style="display:block">${esc(r.titulo)}</span><span class="t2" style="display:block">${minutos(tiempoTotal(r.variantes[0]))} · ${num(r.macros[r.variantes[0].slug].kcal)} kcal por ${r.rinde || 'ración'}</span></span>
+            </button>`).join('')}</div>` : `<p class="vacio-lista">Ninguna receta con «${esc(texto)}».</p>`}
+        </section>`;
+    }
+    const habituales = [...new Set(PLAN.filter((c) => c.tipo === 'alimento').map((c) => c.ingrediente))];
+    const is = q ? D.catalogo.filter((i) => i.se_compra !== false && normal(i.nombre).includes(q)).slice(0, 30) : habituales.map((n) => CAT[n]);
+    return `
+      <section class="seccion" style="margin-top:16px"><div class="seccion-cab"><h2>${q ? 'Del catálogo' : 'Habituales'}</h2></div>
+        ${is.length ? `<div class="tarjeta">${is.map((i) => `
+          <button class="fila" data-accion="anadir-alimento" data-valor="${esc(i.nombre)}">
+            <span class="texto"><span class="t1" style="display:block">${esc(mayus(i.nombre))}</span><span class="t2 num" style="display:block">${num(i.kcal)} kcal por 100 g</span></span>
+          </button>`).join('')}</div>` : `<div class="vacio-lista"><p>Ningún alimento con «${esc(texto)}».</p><button class="boton tonal" style="margin-top:14px" data-accion="nuevo" data-valor="${esc(texto)}">${ic('mas')}Dar de alta «${esc(texto)}»</button></div>`}
+      </section>`;
+  }
+
+  const quienHTML = (s) => `
+    <section class="seccion"><div class="seccion-cab"><h2>¿Para quién?</h2></div>
+      <div class="segmentado" role="group" aria-label="Para quién">${[['a', PERSONAS.a.nombre], ['c', PERSONAS.c.nombre], ['ambos', 'Los dos']].map(([k, t]) => `<button data-accion="anadir-quien" data-valor="${k}" aria-pressed="${s.quien === k}">${t}</button>`).join('')}</div>
+    </section>`;
+
+  function pantallaAnadir() {
+    const s = est.anadir;
+    if (!s) return pantallaSemana();
+    let cuerpo = '';
+    let pie = null;
+    if ((s.tipo === 'receta' && !s.receta) || (s.tipo === 'alimento' && !s.ingrediente)) {
+      cuerpo = `
+        <label class="buscador" style="margin-top:16px">${ic('buscar')}<span class="sr">Buscar</span><input type="search" id="anadir-buscar" placeholder="${s.tipo === 'receta' ? 'Buscar receta' : 'Buscar alimento'}" value="${esc(s.buscar)}" autocomplete="off"></label>
+        <div id="anadir-resultados">${anadirResultadosHTML()}</div>`;
+    } else if (s.tipo === 'receta') {
+      const r = R[s.receta];
+      const va = variante(r, s.variante);
+      const suma = s.para.a + s.para.c;
+      const minimo = Math.ceil(suma);
+      const cocinas = Math.max(s.cocinas ?? minimo, minimo);
+      const sobran = cocinas - suma;
+      cuerpo = `
+        <div class="tarjeta" style="margin-top:16px"><div class="fila">
+          <span class="inicial" aria-hidden="true">${esc(r.titulo.charAt(0))}</span>
+          <span class="texto"><span class="t1" style="display:block">${esc(r.titulo)}</span><span class="t2" style="display:block">${num(r.macros[va.slug].kcal)} kcal por ${r.rinde || 'ración'}</span></span>
+          <button class="boton texto" data-accion="anadir-cambiar">Cambiar</button>
+        </div></div>
+        ${r.variantes.length > 1 ? `<div class="segmentado" style="margin-top:12px" role="group" aria-label="Cómo hacerla">${r.variantes.map((x) => `<button data-accion="anadir-variante" data-valor="${x.slug}" aria-pressed="${x.slug === va.slug}">${esc(x.nombre)}</button>`).join('')}</div>` : ''}
+        <section class="seccion"><div class="seccion-cab"><h2>¿Para quién?</h2></div>
+          <div class="tarjeta">${['a', 'c'].map((k) => `
+            <div class="fila">
+              <span class="avatar ${k} grande" aria-hidden="true">${PERSONAS[k].inicial}</span>
+              <span class="texto"><span class="t1" style="display:block">${PERSONAS[k].nombre}</span><span class="t2" style="display:block">${s.para[k] ? unidades(r, s.para[k]) : 'No come'}</span></span>
+              <div class="stepper">
+                <button data-accion="anadir-menos" data-valor="${k}" aria-label="Menos para ${PERSONAS[k].nombre}"${s.para[k] <= 0 ? ' disabled' : ''}>${ic('menos')}</button>
+                <strong aria-live="polite">${frac0(s.para[k])}</strong>
+                <button data-accion="anadir-mas" data-valor="${k}" aria-label="Más para ${PERSONAS[k].nombre}">${ic('mas')}</button>
+              </div>
+            </div>`).join('')}</div>
+        </section>
+        <section class="seccion"><div class="seccion-cab"><h2>Cocinas</h2></div>
+          <div class="tarjeta raciones-tarjeta" style="margin-top:0">
+            <div><h2>${unidades(r, cocinas)}</h2><p>${sobran > 0 ? `Sobra${sobran > 1 ? 'n' : ''} ${frac0(sobran)}: quedan para colocar en otro hueco.` : 'Sin sobras.'}</p></div>
+            <div class="stepper">
+              <button data-accion="anadir-menos" data-valor="cocinas" aria-label="Cocinar menos"${cocinas <= minimo ? ' disabled' : ''}>${ic('menos')}</button>
+              <strong aria-live="polite">${frac0(cocinas)}</strong>
+              <button data-accion="anadir-mas" data-valor="cocinas" aria-label="Cocinar más">${ic('mas')}</button>
+            </div>
+          </div>
+        </section>`;
+      pie = { listo: suma > 0 };
+    } else if (s.tipo === 'alimento') {
+      const i = CAT[s.ingrediente];
+      const us = [...new Set(['g', ...i.equivalencias.map((e) => e.unidad)])].slice(0, 3);
+      cuerpo = `
+        <div class="tarjeta" style="margin-top:16px"><div class="fila">
+          <span class="inicial" aria-hidden="true">${ic('alimento')}</span>
+          <span class="texto"><span class="t1" style="display:block">${esc(mayus(i.nombre))}</span><span class="t2 num" style="display:block">${num(i.kcal)} kcal por 100 g</span></span>
+          <button class="boton texto" data-accion="anadir-cambiar">Cambiar</button>
+        </div></div>
+        <section class="seccion"><div class="seccion-cab"><h2>Cantidad</h2><span class="suave num" id="anadir-kcal-calc" style="font-size:14px">≈ ${num(kcalAlimento(s))} kcal</span></div>
+          <div class="cantidad-ed">
+            <input class="entrada num" id="anadir-cantidad" inputmode="decimal" value="${esc(s.cantidad)}" aria-label="Cantidad">
+            <div class="segmentado" role="group" aria-label="Unidad">${us.map((u) => `<button data-accion="anadir-unidad" data-valor="${u}" aria-pressed="${u === s.unidad}">${u === 'ud' ? 'unidad' : esc(u)}</button>`).join('')}</div>
+          </div>
+        </section>
+        ${quienHTML(s)}`;
+      pie = { listo: parseFloat(String(s.cantidad).replace(',', '.')) > 0 };
+    } else {
+      const fuera = s.tipo === 'fuera';
+      cuerpo = `
+        <label class="campo"><span>${fuera ? 'Dónde' : 'Qué'}</span><input id="anadir-texto" value="${esc(s.texto)}" placeholder="${fuera ? 'Restaurante, en casa de mis padres…' : 'Lo que haya, un bocadillo…'}" autocomplete="off"></label>
+        <label class="campo"><span>Kcal aproximadas</span><span class="con-sufijo"><input id="anadir-kcal" class="num" inputmode="numeric" value="${esc(s.kcal)}" placeholder="Opcional"><span class="sufijo">kcal</span></span><small>Si no las sabes, el día cuenta sin esta comida.</small></label>
+        ${quienHTML(s)}`;
+      pie = { listo: !!s.texto.trim() };
+    }
+    return `
+      <div class="pantalla sin-nav">
+        <header class="barra"><a class="icono" href="#${s.volver}" aria-label="Cancelar">${ic('cerrar')}</a><h1 class="titulo">Añadir</h1></header>
+        <main class="contenido">
+          ${s.cuando ? `
+            <section><div class="seccion-cab"><h2>¿Cuándo?</h2></div>
+              <div class="dias" role="group" aria-label="Día">${DIAS.map((d, k) => `<button data-accion="anadir-dia" data-valor="${k}" aria-pressed="${s.dia === k}" aria-label="${d} ${fechaDia(k)}"><span aria-hidden="true">${d.slice(0, 2)}</span><b aria-hidden="true">${fechaDia(k)}</b></button>`).join('')}</div>
+              <div class="chips envuelta" role="group" aria-label="Momento">${MOMENTOS.map(([id, n]) => `<button class="chip" data-accion="anadir-momento" data-valor="${id}" aria-pressed="${s.momento === id}">${n}</button>`).join('')}</div>
+            </section>` : `<button class="cuando" data-accion="anadir-cuando" aria-label="Cambiar el día o el momento">${ic('semana')}<span class="texto"><b>${NOMBRE_MOMENTO[s.momento]}</b> del ${DIAS[s.dia].toLowerCase()} ${fechaDia(s.dia)}</span><span class="cambiar" aria-hidden="true">Cambiar</span></button>`}
+          <div class="segmentado" style="margin-top:16px" role="group" aria-label="Qué añades">${[['receta', 'Receta'], ['alimento', 'Alimento'], ['fuera', 'Fuera'], ['libre', 'Otro']].map(([k, t]) => `<button data-accion="anadir-tipo" data-valor="${k}" aria-pressed="${s.tipo === k}">${t}</button>`).join('')}</div>
+          ${cuerpo}
+        </main>
+      </div>
+      ${pie ? `<div class="pie"><div><button class="boton grande" data-accion="anadir-guardar"${pie.listo ? '' : ' disabled'}>Añadir ${aEl(s.momento)} del ${DIAS[s.dia].toLowerCase()}</button></div></div>` : ''}`;
+  }
+  function guardarAnadir() {
+    const s = est.anadir;
+    const com = s.quien === 'ambos' ? { a: 1, c: 1 } : { [s.quien]: 1 };
+    let cosa;
+    if (s.tipo === 'receta') {
+      const suma = s.para.a + s.para.c;
+      cosa = { tipo: 'receta', receta: s.receta, variante: s.variante, cocinadas: Math.max(s.cocinas ?? Math.ceil(suma), Math.ceil(suma)), comensales: Object.fromEntries(Object.entries(s.para).filter(([, v]) => v > 0)) };
+    } else if (s.tipo === 'alimento') cosa = { tipo: 'alimento', ingrediente: s.ingrediente, cantidad: parseFloat(String(s.cantidad).replace(',', '.')), unidad: s.unidad, comensales: com };
+    else cosa = { tipo: s.tipo, texto: s.texto.trim(), kcal: parseFloat(s.kcal) || null, comensales: com };
+    PLAN.push({ dia: s.dia, momento: s.momento, ...cosa });
+    location.hash = s.volver;
+  }
+  function colocarSobras(slug, desde, dia, momento) {
+    const origen = PLAN.find((c) => c.tipo === 'receta' && c.receta === slug && c.dia === desde);
+    const quedan = quedanDe(origen);
+    PLAN.push({ dia, momento, tipo: 'sobras', receta: slug, variante: origen.variante, comensales: quedan >= 2 ? { a: 1, c: 1 } : { [YO]: Math.min(1, quedan) } });
+  }
+
+  // ---------- Colocar sobras
+  function pantallaSobras() {
+    const ps = sobrasPendientes();
+    return `
+      <div class="pantalla sin-nav">
+        <header class="barra"><a class="icono" href="#semana" aria-label="Volver a la semana">${ic('volver')}</a><h1 class="titulo">Colocar sobras</h1></header>
+        <main class="contenido">
+          ${ps.length ? ps.map((x) => {
+            const r = R[x.receta];
+            const tipos = ['desayuno', 'merienda'].includes(x.momento) ? [x.momento] : ['comida', 'cena'];
+            // Primero los huecos libres de los días siguientes; si no hay, los siguientes aunque ya tengan algo (en un hueco caben varias cosas).
+            const siguientes = [];
+            for (let d = Math.max(x.dia, HOY); d < 7; d++) for (const m of tipos) if (!antes({ dia: d, momento: m }, x.dia, x.momento) && !(d === x.dia && m === x.momento)) siguientes.push([d, m]);
+            const libre = ([d, m]) => !PLAN.some((c) => c.dia === d && c.momento === m && mio(c));
+            const huecos = [...siguientes.filter(libre), ...siguientes.filter((h) => !libre(h))];
+            return `<section class="seccion">
+              <div class="seccion-cab"><h2>${esc(r.titulo)}</h2></div>
+              <p class="suave" style="margin:-4px 4px 10px;font-size:14px">Quedan ${unidades(r, x.quedan)}, ${deEl(x.momento)} del ${DIAS[x.dia].toLowerCase()}.</p>
+              <div class="chips envuelta" style="margin-top:0">${huecos.slice(0, 4).map(([d, m]) => `<button class="chip" data-accion="colocar" data-slug="${x.receta}" data-valor="${x.dia}|${d}|${m}">${ic('mas')}${NOMBRE_MOMENTO[m]} del ${DIAS[d].toLowerCase()}</button>`).join('')}
+                <button class="chip">${huecos.length ? 'Otro hueco' : 'La semana que viene'}</button></div>
+            </section>`;
+          }).join('') : '<p class="vacio-lista">No quedan sobras por colocar.</p>'}
+          <p class="nota-ejemplo">Se proponen los huecos libres de los días siguientes. Colocar sobras no suma nada a la lista de la compra.</p>
+        </main>
+      </div>`;
+  }
+
+  // ---------- Retocar receta
+  const plano = (t) => t.replace(/\[([^|\]]+)\|[^\]]+\]/g, '$1');
+  const palabras = (t) => (t.trim() ? t.trim().split(/\s+/).length : 0);
+  const contador = (t, max, siempre) => {
+    const n = palabras(t);
+    if (!siempre && n <= max) return '';
+    return siempre ? `${n} de ${max} palabras` : `${n} palabras: ¿son dos pasos?`;
+  };
+  function pantallaRetocar(slug) {
+    const r = R[slug];
+    if (!r) return pantallaRecetas();
+    const e = estadoReceta(slug);
+    const va = variante(r, e.variante);
+    const ls = r.ingredientes.filter((l) => deVariante(l, va.slug));
+    const ps = pasos(r, va.slug);
+    const notas = r.notas.filter((n) => deVariante(n, va.slug));
+    let grupo = '';
+    const campoMin = (t, v) => `<label class="campo"><span>${t}</span><span class="con-sufijo"><input class="num" inputmode="numeric" value="${v}"><span class="sufijo">min</span></span></label>`;
+    return `
+      <div class="pantalla sin-nav">
+        <header class="barra"><a class="icono" href="#receta-${slug}" aria-label="Descartar los cambios">${ic('cerrar')}</a><h1 class="titulo">Retocar</h1><a class="boton texto" href="#receta-${slug}">Guardar</a></header>
+        <main class="contenido">
+          <button class="foto-editar">${ic('camara')}<span>Añadir foto</span></button>
+          <label class="campo"><span>Título</span><input value="${esc(r.titulo)}"></label>
+          <label class="campo"><span>Descripción</span><textarea rows="2" data-contar="20" data-siempre="1">${esc(r.descripcion)}</textarea><small${palabras(r.descripcion) > 20 ? ' class="pasado"' : ''}>${contador(r.descripcion, 20, true)}</small></label>
+          ${r.variantes.length > 1 ? `
+            <section class="seccion"><div class="seccion-cab"><h2>Forma</h2></div>
+              <div class="segmentado" role="group" aria-label="Forma que retocas">${r.variantes.map((x) => `<button data-accion="variante" data-slug="${slug}" data-valor="${x.slug}" aria-pressed="${x.slug === va.slug}">${esc(x.nombre)}</button>`).join('')}</div>
+              <p class="suave" style="margin:8px 4px 0;font-size:13px">Lo que comparten las dos formas cambia en ambas.</p>
+            </section>` : ''}
+          <section class="seccion"><div class="seccion-cab"><h2>Tiempos</h2></div>
+            <div class="rejilla-3">${campoMin('Preparación', va.preparacion)}${campoMin('Cocción', va.coccion)}${campoMin('Reposo', va.reposo)}</div>
+            <div class="tarjeta raciones-tarjeta">
+              <div><h2>${r.rinde ? 'Rinde' : 'Raciones'}</h2><p>${r.rinde ? `${unidades(r, va.raciones)}${r.porciones ? `, en ${r.porciones} porciones` : ''}` : 'Para las que están escritas las cantidades'}</p></div>
+              <div class="stepper"><button aria-label="Una menos">${ic('menos')}</button><strong>${va.raciones}</strong><button aria-label="Una más">${ic('mas')}</button></div>
+            </div>
+            <div class="segmentado" style="margin-top:12px" role="group" aria-label="Dificultad">${Object.entries(DIFICULTAD).map(([k, t]) => `<button aria-pressed="${k === va.dificultad}">${t}</button>`).join('')}</div>
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Ingredientes</h2></div>
+            <ul class="tarjeta lista-edicion">${ls.map((l) => {
+              const cab = (l.grupo || '') !== grupo ? `<li class="grupo-ed">${esc(l.grupo || 'Sin grupo')}</li>` : '';
+              grupo = l.grupo || '';
+              return cab + `<li><input class="cant-ed num" value="${esc(cantidad(l, 1))}" aria-label="Cantidad de ${esc(l.nombre)}" placeholder="—"><textarea class="nom-ed" rows="1" aria-label="Ingrediente">${esc(l.nombre)}</textarea><button class="icono" aria-label="Quitar ${esc(l.nombre)}">${ic('cerrar')}</button></li>`;
+            }).join('')}</ul>
+            <button class="boton texto" style="margin-top:4px">${ic('mas')}Añadir ingrediente</button>
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Pasos</h2></div>
+            ${ORDEN_FASES.filter((f) => ps.some((p) => p.fase === f)).map((f) => `
+              <h3 class="fase">${FASES[f]}</h3>
+              <ol>${ps.filter((p) => p.fase === f).map((p) => `
+                <li class="paso-ed"><span class="bola" aria-hidden="true">${p.n}</span>
+                  <label class="campo"><span class="sr">Paso ${p.n}</span><textarea rows="2" data-contar="25">${esc(plano(p.texto))}</textarea><small class="pasado">${contador(plano(p.texto), 25)}</small></label>
+                </li>`).join('')}</ol>`).join('')}
+            <button class="boton texto" style="margin-top:4px">${ic('mas')}Añadir paso</button>
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Notas</h2><span class="suave num" style="font-size:14px">${notas.length} de 3</span></div>
+            ${notas.map((n) => `<div class="nota-ed"><span class="chip">${ic('bombilla')}${ETIQUETAS[n.etiqueta]}</span><label class="campo" style="margin-top:6px"><span class="sr">Nota</span><textarea rows="2">${esc(n.texto)}</textarea></label></div>`).join('')}
+            ${notas.length < 3 ? `<button class="boton texto" style="margin-top:4px">${ic('mas')}Añadir nota</button>` : ''}
+          </section>
+        </main>
+      </div>`;
+  }
+
+  // ---------- Nuevo ingrediente (ejemplo real: hummus, valores de Mercadona vía mercaapi)
+  const PROPUESTAS = [
+    { nombre: 'Hummus de garbanzos Hacendado receta clásica', kcal: 311, p: 6, h: 11.1, g: 25.8, envase: ['tarrina', 240] },
+    { nombre: 'Hummus de garbanzos Hacendado con pimiento del piquillo asado', kcal: 313, p: 5.7, h: 10.7, g: 26, envase: ['tarrina', 240] },
+    { nombre: 'Hummus de garbanzos Hacendado con olivas de kalamata', kcal: 307, p: 5.9, h: 11.1, g: 25.4, envase: ['tarrina', 240] },
+  ];
+  function pantallaNuevoIngrediente() {
+    const s = est.nuevo;
+    const x = PROPUESTAS[s.elegida];
+    const pasillos = D.pasillos.filter((p) => p.tienda === s.tienda);
+    return `
+      <div class="pantalla sin-nav">
+        <header class="barra"><a class="icono" href="#ingredientes" aria-label="Descartar">${ic('cerrar')}</a><h1 class="titulo">Nuevo ingrediente</h1></header>
+        <main class="contenido">
+          <label class="campo" style="margin-top:4px"><span>Nombre</span><input id="nuevo-nombre" value="${esc(s.nombre)}" autocomplete="off"><small>Como dirías que lo tienes en la nevera.</small></label>
+          <section class="seccion"><div class="seccion-cab"><h2>Valores por 100 g</h2><span class="suave" style="font-size:14px">aproximados</span></div>
+            <div class="tarjeta" role="radiogroup" aria-label="De dónde salen">
+              ${PROPUESTAS.map((y, k) => `<button class="opcion" role="radio" aria-checked="${s.elegida === k}" data-accion="nuevo-elegir" data-valor="${k}"><span class="radio" aria-hidden="true"></span><span class="texto"><span class="t1" style="display:block">${esc(y.nombre)}</span><span class="t2 num" style="display:block">${num(y.kcal)} kcal · ${num(y.p, 1)} g proteínas · ${num(y.h, 1)} g hidratos · ${num(y.g, 1)} g grasas</span></span></button>`).join('')}
+              <button class="opcion" role="radio" aria-checked="${s.elegida === 'mano'}" data-accion="nuevo-elegir" data-valor="mano"><span class="radio" aria-hidden="true"></span><span class="texto"><span class="t1" style="display:block">Escribirlos a mano</span><span class="t2" style="display:block">De la etiqueta, si es de otra marca</span></span></button>
+            </div>
+            ${s.elegida === 'mano' ? `<div class="rejilla-4">${['kcal', 'Proteínas', 'Hidratos', 'Grasas'].map((t) => `<label class="campo"><span>${t}</span><input class="num" inputmode="decimal" placeholder="${t === 'kcal' ? '0' : '0 g'}"></label>`).join('')}</div>` : ''}
+            <p class="suave" style="margin:8px 4px 0;font-size:13px">Envasado: propuesta de las etiquetas de Mercadona. Para frescos, de BEDCA.</p>
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Dónde se compra</h2></div>
+            <div class="segmentado" role="group" aria-label="Tienda">${D.tiendas.map((t) => `<button data-accion="nuevo-tienda" data-valor="${esc(t)}" aria-pressed="${s.tienda === t}">${esc(t)}</button>`).join('')}</div>
+            ${pasillos.length ? `<div class="chips envuelta" role="group" aria-label="Pasillo">${pasillos.map((p) => `<button class="chip" data-accion="nuevo-pasillo" data-valor="${esc(p.nombre)}" aria-pressed="${s.pasillo === p.nombre}">${esc(p.nombre)}</button>`).join('')}</div>` : '<p class="suave" style="margin:10px 4px 0;font-size:14px">Esta tienda no tiene pasillos: sale todo junto.</p>'}
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Equivalencias</h2></div>
+            ${s.elegida !== 'mano' ? `<div class="tarjeta"><div class="fila"><span class="texto">1 ${x.envase[0]}</span><span class="final num">≈ ${x.envase[1]} g</span></div><div class="fila"><span class="texto">1 cda</span><span class="final num">≈ 15 g</span></div></div>` : ''}
+            <button class="boton texto" style="margin-top:4px">${ic('mas')}Añadir equivalencia</button>
+          </section>
+          <p class="nota-ejemplo">Ejemplo real: las tres propuestas son de mercaapi (etiquetas de Hacendado).</p>
+        </main>
+      </div>
+      <div class="pie"><div><button class="boton grande" data-accion="nuevo-guardar"${s.nombre.trim() ? '' : ' disabled'}>Guardar «${esc(s.nombre.trim() || '…')}»</button></div></div>`;
+  }
+
+  // ---------- Cuenta
+  function pantallaCuenta() {
+    return `
+      <div class="pantalla sin-nav">
+        <header class="barra"><a class="icono" href="#hoy" aria-label="Volver a Hoy">${ic('volver')}</a><h1 class="titulo">Cuenta</h1></header>
+        <main class="contenido">
+          <div class="perfil"><span class="avatar a enorme" aria-hidden="true">${PERSONAS[YO].inicial}</span><div><p class="t1">${PERSONAS[YO].nombre}</p><p class="t2">Cuenta de Tandem</p></div></div>
+          <section class="seccion"><div class="seccion-cab"><h2>Tema</h2></div>
+            <div class="segmentado" role="group" aria-label="Tema">${[['sistema', 'Automático'], ['claro', 'Claro'], ['oscuro', 'Oscuro']].map(([k, t]) => `<button data-accion="tema" data-valor="${k}" aria-pressed="${est.tema === k}">${t}</button>`).join('')}</div>
+          </section>
+          <section class="seccion"><div class="seccion-cab"><h2>Avisos en este móvil</h2></div>
+            <div class="tarjeta">
+              <div class="fila"><span class="texto"><span class="t1" style="display:block">La víspera</span><span class="t2" style="display:block">Por la noche, si mañana toca preparar algo el día antes</span></span><button class="interruptor" role="switch" aria-checked="${est.avisos.vispera}" data-accion="aviso" data-valor="vispera" aria-label="Aviso la víspera"></button></div>
+              <div class="fila"><span class="texto"><span class="t1" style="display:block">Temporizadores</span><span class="t2" style="display:block">Suenan aunque el móvil esté bloqueado</span></span><button class="interruptor" role="switch" aria-checked="${est.avisos.temporizadores}" data-accion="aviso" data-valor="temporizadores" aria-label="Avisos de los temporizadores"></button></div>
+            </div>
+          </section>
+          <section class="seccion"><div class="tarjeta"><a class="fila salir" href="#entrar">Cerrar sesión</a></div></section>
+        </main>
+      </div>`;
+  }
+
+  // ---------- Entrar
+  function pantallaEntrar() {
+    return `
+      <div class="entrar">
+        <div class="marca-app"><span class="logo" aria-hidden="true">${ic('cubiertos')}</span><h1>Chup Chup</h1><p>Entra con tu cuenta de Tandem.</p></div>
+        <form class="formulario" data-form="entrar" novalidate>
+          <label class="campo"><span>Correo</span><input type="email" id="entrar-correo" autocomplete="username" inputmode="email" autocapitalize="off"></label>
+          <label class="campo"><span>Contraseña</span><span class="con-boton"><input type="password" id="entrar-clave" autocomplete="current-password"><button type="button" class="icono" data-accion="ver-clave" aria-label="Mostrar la contraseña">${ic('ojo')}</button></span></label>
+          <p class="error" id="entrar-error" role="alert"></p>
+          <button class="boton grande" type="submit">Entrar</button>
+        </form>
+        <a class="boton texto" href="#recetas">Ver el recetario sin entrar</a>
+      </div>`;
+  }
+
   // ---------- Pintar y navegar
   const RUTAS = {
     hoy: ['Hoy', pantallaHoy], semana: ['Semana', pantallaSemana], recetas: ['Recetas', pantallaRecetas], ingredientes: ['Ingredientes', pantallaIngredientes],
     nevera: ['Con lo que tengo', pantallaNevera], compra: ['Compra', pantallaCompra], 'compra-generar': ['Lista desde el cuadrante', pantallaGenerar], comido: ['Lo comido', pantallaComido],
+    anadir: ['Añadir', pantallaAnadir], sobras: ['Colocar sobras', pantallaSobras], 'nuevo-ingrediente': ['Nuevo ingrediente', pantallaNuevoIngrediente],
+    cuenta: ['Cuenta', pantallaCuenta], entrar: ['Entrar', pantallaEntrar],
   };
   function pintar() {
     const h = location.hash.slice(1) || 'hoy';
     let titulo;
     if (h.startsWith('receta-')) { app.innerHTML = pantallaReceta(h.slice(7)); titulo = R[h.slice(7)]?.titulo; }
     else if (h.startsWith('cocinar-')) { app.innerHTML = pantallaCocina(h.slice(8)); titulo = R[h.slice(8)]?.titulo; }
+    // Enlaces directos del prototipo: #anadir (hueco del miércoles) y #anadir-<receta> (cena del sábado, con la receta elegida).
+    else if (h === 'anadir' || h.startsWith('anadir-')) {
+      if (h !== 'anadir') iniciarAnadir(5, 'cena', 'semana', R[h.slice(7)] ? h.slice(7) : null, false);
+      else if (!est.anadir) iniciarAnadir(2, 'almuerzo', 'semana', null);
+      app.innerHTML = pantallaAnadir();
+      titulo = 'Añadir';
+    }
+    else if (h.startsWith('retocar-')) { app.innerHTML = pantallaRetocar(h.slice(8)); titulo = 'Retocar · ' + (R[h.slice(8)]?.titulo || ''); }
     else if (h.startsWith('ingrediente-')) { app.innerHTML = pantallaIngrediente(h.slice(12)); titulo = mayus(ING_SLUG[h.slice(12)] || 'Ingredientes'); }
     else { const [t, f] = RUTAS[h] || RUTAS.hoy; app.innerHTML = f(); titulo = t; }
     document.title = 'Chup Chup · ' + (titulo || 'Hoy');
@@ -867,6 +1224,18 @@
       location.hash = 'cocinar-' + slug;
       return;
     }
+    if (accion === 'anadir') { empezarAnadir(b.dataset.dia != null ? +b.dataset.dia : HOY, b.dataset.momento || 'cena', b.dataset.volver || 'hoy', slug || null); return; }
+    if (accion === 'anadir-guardar') { guardarAnadir(); return; }
+    if (accion === 'anadir-sobras') { colocarSobras(slug, +valor, est.anadir.dia, est.anadir.momento); location.hash = est.anadir.volver; return; }
+    if (accion === 'nuevo') { est.nuevo = { nombre: valor || 'hummus', elegida: 0, tienda: 'Mercadona', pasillo: null }; location.hash = 'nuevo-ingrediente'; return; }
+    if (accion === 'nuevo-guardar') { location.hash = 'ingredientes'; return; }
+    if (accion === 'ver-clave') {
+      const i = document.getElementById('entrar-clave');
+      const ver = i.type === 'password';
+      i.type = ver ? 'text' : 'password';
+      b.setAttribute('aria-label', ver ? 'Ocultar la contraseña' : 'Mostrar la contraseña');
+      return;
+    }
     if (accion === 'variante') estadoReceta(slug, valor);
     else if (accion === 'mas') estadoReceta(slug).raciones += 1;
     else if (accion === 'menos') estadoReceta(slug).raciones = Math.max(1, estadoReceta(slug).raciones - 1);
@@ -888,6 +1257,29 @@
     else if (accion === 'terminar') { const L = listaActual(); L.items = L.items.filter((x) => !x.hecho); }
     else if (accion === 'dia') { const g = est.generar; const d = +valor; g.dias = g.dias.includes(d) ? g.dias.filter((x) => x !== d) : [...g.dias, d].sort((a, b) => a - b); }
     else if (accion === 'gen-item') { const t = est.generar.tengo; t.has(valor) ? t.delete(valor) : t.add(valor); }
+    else if (accion === 'anadir-tipo') { const s = est.anadir; s.tipo = valor; s.buscar = ''; s.quien = valor === 'alimento' ? YO : 'ambos'; }
+    else if (accion === 'anadir-elegir') elegirReceta(slug);
+    else if (accion === 'anadir-alimento') elegirAlimento(valor);
+    else if (accion === 'anadir-cambiar') { const s = est.anadir; if (s.tipo === 'receta') s.receta = null; else s.ingrediente = null; }
+    else if (accion === 'anadir-variante') est.anadir.variante = valor;
+    else if (accion === 'anadir-mas' || accion === 'anadir-menos') {
+      const s = est.anadir;
+      const signo = accion === 'anadir-mas' ? 1 : -1;
+      const minimo = () => Math.ceil(s.para.a + s.para.c);
+      if (valor === 'cocinas') s.cocinas = Math.max(minimo(), Math.max(s.cocinas ?? 0, minimo()) + signo);
+      else { s.para[valor] = Math.max(0, s.para[valor] + signo * 0.5); if ((s.cocinas ?? 0) < minimo()) s.cocinas = minimo(); }
+    }
+    else if (accion === 'anadir-quien') est.anadir.quien = valor;
+    else if (accion === 'anadir-unidad') { const s = est.anadir; s.unidad = valor; s.cantidad = valor === 'g' ? '100' : '1'; }
+    else if (accion === 'anadir-cuando') est.anadir.cuando = true;
+    else if (accion === 'anadir-dia') est.anadir.dia = +valor;
+    else if (accion === 'anadir-momento') est.anadir.momento = valor;
+    else if (accion === 'colocar') { const [desde, d, m] = valor.split('|'); colocarSobras(slug, +desde, +d, m); }
+    else if (accion === 'nuevo-elegir') est.nuevo.elegida = valor === 'mano' ? 'mano' : +valor;
+    else if (accion === 'nuevo-tienda') { est.nuevo.tienda = valor; est.nuevo.pasillo = null; }
+    else if (accion === 'nuevo-pasillo') est.nuevo.pasillo = est.nuevo.pasillo === valor ? null : valor;
+    else if (accion === 'tema') { est.tema = valor; document.documentElement.dataset.tema = valor === 'sistema' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro') : valor; }
+    else if (accion === 'aviso') est.avisos[valor] = !est.avisos[valor];
     else if (accion === 'gen-guardar') {
       const L = LISTAS[0];
       for (const x of juntar(est.generar.dias).filter((y) => !est.generar.tengo.has(y.ingrediente))) {
@@ -910,12 +1302,41 @@
     if (id === 'buscar') { est.recetas.texto = ev.target.value; document.getElementById('lista-recetas').innerHTML = listaRecetasHTML(); }
     else if (id === 'buscar-ing') { est.ingredientes.texto = ev.target.value; document.getElementById('lista-ingredientes').innerHTML = listaIngredientesHTML(); }
     else if (id === 'nevera-buscar') { est.neveraTexto = ev.target.value; document.getElementById('nevera-sug').innerHTML = sugerenciasNeveraHTML(); }
+    else if (id === 'anadir-buscar') { est.anadir.buscar = ev.target.value; document.getElementById('anadir-resultados').innerHTML = anadirResultadosHTML(); }
+    else if (id === 'anadir-cantidad') {
+      const s = est.anadir;
+      s.cantidad = ev.target.value;
+      document.getElementById('anadir-kcal-calc').textContent = `≈ ${num(kcalAlimento(s))} kcal`;
+      const g = document.querySelector('[data-accion="anadir-guardar"]');
+      if (g) g.disabled = !(parseFloat(s.cantidad.replace(',', '.')) > 0);
+    }
+    else if (id === 'anadir-texto') { est.anadir.texto = ev.target.value; const g = document.querySelector('[data-accion="anadir-guardar"]'); if (g) g.disabled = !ev.target.value.trim(); }
+    else if (id === 'anadir-kcal') est.anadir.kcal = ev.target.value;
+    else if (id === 'nuevo-nombre') {
+      est.nuevo.nombre = ev.target.value;
+      const g = document.querySelector('[data-accion="nuevo-guardar"]');
+      if (g) { g.disabled = !ev.target.value.trim(); g.textContent = `Guardar «${ev.target.value.trim() || '…'}»`; }
+    }
+    else if (ev.target.dataset.contar) {
+      const t = ev.target;
+      const max = +t.dataset.contar;
+      const sm = t.parentElement.querySelector('small');
+      if (sm) { sm.textContent = contador(t.value, max, !!t.dataset.siempre); sm.classList.toggle('pasado', palabras(t.value) > max); }
+    }
   });
 
   document.addEventListener('submit', (ev) => {
     const f = ev.target.dataset.form;
     if (!f) return;
     ev.preventDefault();
+    if (f === 'entrar') {
+      const correo = document.getElementById('entrar-correo').value.trim();
+      const clave = document.getElementById('entrar-clave').value;
+      const err = document.getElementById('entrar-error');
+      if (!correo || !clave) { err.textContent = !correo ? 'Escribe tu correo.' : 'Escribe tu contraseña.'; document.getElementById(!correo ? 'entrar-correo' : 'entrar-clave').focus(); return; }
+      location.hash = 'hoy';
+      return;
+    }
     const input = ev.target.querySelector('input');
     const v = input.value.trim();
     if (!v) return;
