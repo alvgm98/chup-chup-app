@@ -863,7 +863,7 @@
     s.receta = slug;
     s.variante = r.variantes[0].slug;
     s.para = r.rinde ? { a: 0.5, c: 0.5 } : { a: 1, c: 1 };
-    s.cocinas = r.variantes[0].raciones;
+    s.cocinas = null; // Por defecto, solo lo que coméis (decisión del 15-12-2026); para tener sobras, se sube a mano.
   }
   function elegirAlimento(nombre) {
     const s = est.anadir;

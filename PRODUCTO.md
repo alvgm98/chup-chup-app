@@ -23,6 +23,7 @@ Lo primero que se ve es **Hoy**, de quien ha iniciado sesión:
 - **Comensales:** cada cosa es de uno de los dos o de ambos. Lo compartido sale en el cuadrante de los dos; lo individual, solo en el de su dueño.
 - **Sobras:** si se cocinan más raciones de las que se comen, las que quedan pasan a ser «sobras de gyros», pendientes de colocar en otro hueco.
   Colocar sobras no vuelve a sumar ingredientes en la lista de la compra.
+- Al añadir una receta a un hueco, se propone cocinar **solo lo que coméis**. Si quieres sobras, subes las raciones a mano.
 - **Lo planificado cuenta como comido** salvo que se cambie. No hay que confirmar nada.
 
 ## Lo comido
@@ -30,6 +31,7 @@ Lo primero que se ve es **Hoy**, de quien ha iniciado sesión:
 - Kcal y macros (proteínas, hidratos, grasas) por día y por semana, siempre como aproximados.
 - **Sin objetivos**: es informativo.
 - **Cada uno ve solo los suyos.**
+- En el resumen de la semana, los días que aún no han llegado se distinguen de los pasados: cuentan lo planificado.
 
 ## Lista de la compra
 
