@@ -9,6 +9,7 @@ Lo primero que se ve es **Hoy**, de quien ha iniciado sesión:
 
 - Las comidas de hoy, por momentos.
 - Lo que toca preparar: lo de hoy y lo que hay que dejar hecho hoy para mañana (fase «el día antes»: descongelar, marinar…).
+  Se dice para qué comida es («para la cena»), sin horas (decisión del 15-12-2026).
 - Lo comido en el día: kcal, proteínas, hidratos y grasas.
 
 ## Cuadrante
@@ -23,6 +24,8 @@ Lo primero que se ve es **Hoy**, de quien ha iniciado sesión:
 - **Comensales:** cada cosa es de uno de los dos o de ambos. Lo compartido sale en el cuadrante de los dos; lo individual, solo en el de su dueño.
 - **Sobras:** si se cocinan más raciones de las que se comen, las que quedan pasan a ser «sobras de gyros», pendientes de colocar en otro hueco.
   Colocar sobras no vuelve a sumar ingredientes en la lista de la compra.
+- Lo que se hace entero (tartas, bizcochos, pizzas: lo que va con `rinde`) no se coloca en huecos: lo que sobra queda **«en la nevera»**
+  y se apunta en el cuadrante cuando alguien se come una porción (decisión del 15-12-2026).
 - Al añadir una receta a un hueco, se propone cocinar **solo lo que coméis**. Si quieres sobras, subes las raciones a mano.
 - **Lo planificado cuenta como comido** salvo que se cambie. No hay que confirmar nada.
 
@@ -39,6 +42,8 @@ Lo primero que se ve es **Hoy**, de quien ha iniciado sesión:
   y la lista se agrupa por tienda y, dentro, por pasillo.
 - **Se llena desde el cuadrante:** eliges los días, la app junta los ingredientes de esas recetas y alimentos (sin las sobras), los repasas quitando
   lo que ya tienes y los guardas en una lista. Lo que falte se añade a mano (del catálogo o como texto).
+- **Cantidades en lo que se compra** («1 cabeza de ajos»), con lo que piden las recetas debajo («15 dientes: gyros y wellington»).
+  Para eso, cada ingrediente del catálogo lleva su envase de compra (decisión del 15-12-2026).
 - **Al marcar**, se tacha y baja al final. Al terminar la compra, lo tachado se vacía.
 - **Listas:** las que queráis, con nombre, comunes o personales.
 - En tiempo real entre los dos y usable con mala cobertura en el súper.

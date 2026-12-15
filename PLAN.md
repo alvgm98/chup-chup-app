@@ -124,3 +124,17 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
   También publicados como artefacto privado para verlos en el móvil. **Elegida: «Lo de siempre»**, con las apps de Google (Material You), Samsung Food y Paprika
   como listón de acabado; queda como compromiso de marca en `PRODUCT.md`. Impeccable pidió un `PRODUCT.md` (en inglés por esquema, resume `PRODUCTO.md`, que sigue mandando)
   y guarda su ficha de pantallas en `.impeccable/surfaces/`.
+- **Fase 4 (14 y 15-12-2026):** prototipos navegables en `design/pantallas/` (artefacto privado «Chup Chup · pantallas»), en tres tandas aprobadas,
+  y la aprobación final del 15-12-2026. Decisiones por el camino: navegación de cuatro secciones (Hoy, Semana, Recetario, Compra); modo cocina de un paso por pantalla;
+  en Lo comido, los días que no han llegado más claros porque cuentan lo planificado; paleta de macros validada para daltonismo (hidratos en ocre `#a16207` / `#bf9520`);
+  al añadir una receta a un hueco se propone cocinar solo lo que coméis.
+  - **Crítica de Impeccable:** 25/40 («aceptable»), 62 hallazgos (1 P0, 10 P1, 29 P2, 22 P3). Aplicadas las mejoras claras: hoja inferior al tocar una comida
+    (raciones, mover, quitar), avisos con «Deshacer» en vez de confirmaciones, temporizadores visibles fuera de la cocina y paso recordado, saltar de fase,
+    compra sin conexión, sobras al congelador, diálogo al descartar cambios, alta y edición de ingredientes, acento `#c2410c` (4,3:1 → 5,2:1), contorno visible,
+    segmentados de Material 3 y zonas táctiles de 48 px. La crítica la guarda Impeccable en `.impeccable/critique/` (fuera de git a propósito).
+  - **`DESIGN.md`** con tokens en claro y oscuro (y `.impeccable/design.json` para el panel de Impeccable); enlazado desde `CLAUDE.md`.
+  - **Respuestas de producto de la aprobación final**, ya en `PRODUCTO.md`: la lista en lo que se compra con lo de las recetas debajo (hace falta el envase de compra
+    en el catálogo); lo que va con `rinde` sobra «en la nevera», no en huecos; sin horas por momento. La despensa sigue fuera.
+  - **Para la fase 5:** la tarta de queso pasa a `rinde` (por tarta entera, como pide `CLAUDE.md`); volver a detectar las menciones de ingredientes al guardar un retoque;
+    mensajes de error de inicio de sesión y aviso sin conexión en Entrar. Quedan para la auditoría de la fase 6 (P3 de la crítica): marcar solo lo individual en vez de «Á C» en todo,
+    los huecos vacíos de Semana en otro orden que en Hoy, preguntar para quién es una ración de sobras y la barra de lo planificado a 1,7:1.
