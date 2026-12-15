@@ -138,3 +138,9 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
   - **Para la fase 5:** la tarta de queso pasa a `rinde` (por tarta entera, como pide `CLAUDE.md`); volver a detectar las menciones de ingredientes al guardar un retoque;
     mensajes de error de inicio de sesión y aviso sin conexión en Entrar. Quedan para la auditoría de la fase 6 (P3 de la crítica): marcar solo lo individual en vez de «Á C» en todo,
     los huecos vacíos de Semana en otro orden que en Hoy, preguntar para quién es una ración de sobras y la barra de lo planificado a 1,7:1.
+- **Fase 5 (15-12-2026), en curso:** app en https://chup-chup.vercel.app (proyecto Vercel `chup-chup`, variables `VITE_SUPABASE_*`). Hechos y publicados la base y el recetario
+  (recetario, receta, modo cocina con temporizadores y la nevera; migración `cc_recetario`, tarta de queso con `rinde`). Enrutador propio (History API), caché de consultas en IndexedDB.
+  - **Siguiente: ingredientes y retoques.** mercaapi no manda cabeceras CORS: hace falta un proxy (función de Vercel en `api/`, y quitar `api/` de la reescritura de `vercel.json`).
+    Pasillo propuesto a partir de `category.name` de mercaapi. Retoques con `cc_guardar_receta`, volviendo a detectar las menciones al guardar; fotos en el bucket `cc_fotos` (migración pendiente).
+  - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
+  - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.
