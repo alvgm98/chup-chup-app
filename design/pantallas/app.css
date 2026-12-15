@@ -1,7 +1,7 @@
 /* Chup Chup · prototipos de pantallas. Dirección «Lo de siempre»: app de recetas al uso,
    con el acabado de Material You. Móvil primero (400 px), claro y oscuro. */
-[data-tema=claro]{--fondo:#fff;--superficie:#f5f5f7;--superficie-2:#ececf0;--tinta:#1b1b1f;--suave:#64646d;--linea:#e6e6ea;--acento:#d9480f;--sobre-acento:#fff;--acento-suave:#ffefe6;--sobre-acento-suave:#9a3209;--a-fondo:#dfe9ff;--a-tinta:#1d4ed8;--c-fondo:#dcf3e2;--c-tinta:#17703a;--sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);--velo:rgba(20,20,24,.4);color-scheme:light}
-[data-tema=oscuro]{--fondo:#121214;--superficie:#1d1d21;--superficie-2:#28282e;--tinta:#ededf0;--suave:#a6a6af;--linea:#2c2c32;--acento:#ff7a45;--sobre-acento:#17110e;--acento-suave:#3b2319;--sobre-acento-suave:#ffb595;--a-fondo:#1f2a47;--a-tinta:#a9c2ff;--c-fondo:#173222;--c-tinta:#8fd8a8;--sombra:0 1px 2px rgba(0,0,0,.5);--velo:rgba(0,0,0,.6);color-scheme:dark}
+[data-tema=claro]{--fondo:#fff;--superficie:#f5f5f7;--superficie-2:#ececf0;--tinta:#1b1b1f;--suave:#64646d;--linea:#e6e6ea;--acento:#d9480f;--sobre-acento:#fff;--acento-suave:#ffefe6;--sobre-acento-suave:#9a3209;--a-fondo:#dfe9ff;--a-tinta:#1d4ed8;--c-fondo:#dcf3e2;--c-tinta:#17703a;--sombra:0 1px 2px rgba(0,0,0,.06),0 4px 14px rgba(0,0,0,.06);--velo:rgba(20,20,24,.4);--m-p:#7c3aed;--m-h:#d9480f;--m-g:#00918a;--plan:#ebb19b;color-scheme:light}
+[data-tema=oscuro]{--fondo:#121214;--superficie:#1d1d21;--superficie-2:#28282e;--tinta:#ededf0;--suave:#a6a6af;--linea:#2c2c32;--acento:#ff7a45;--sobre-acento:#17110e;--acento-suave:#3b2319;--sobre-acento-suave:#ffb595;--a-fondo:#1f2a47;--a-tinta:#a9c2ff;--c-fondo:#173222;--c-tinta:#8fd8a8;--sombra:0 1px 2px rgba(0,0,0,.5);--velo:rgba(0,0,0,.6);--m-p:#9b74f0;--m-h:#f06a32;--m-g:#14a39c;--plan:#7a4431;color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box;min-width:0}
 *{margin:0;padding:0}
@@ -109,7 +109,8 @@ button.chip[aria-pressed=true]{border-color:transparent;background:var(--acento-
 .comido .total strong{font-size:26px;font-weight:700;font-variant-numeric:tabular-nums}
 .reparto{display:flex;height:8px;margin-top:12px;border-radius:999px;overflow:hidden;gap:2px}
 .reparto span{display:block;height:100%}
-.r-p{background:var(--a-tinta)}.r-h{background:var(--acento)}.r-g{background:var(--c-tinta)}
+/* Macros: paleta propia, validada para daltonismo en claro y oscuro (no reutiliza los colores de las personas) */
+.r-p{background:var(--m-p)}.r-h{background:var(--m-h)}.r-g{background:var(--m-g)}
 .leyenda{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:14px}
 .leyenda b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
 .leyenda i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
@@ -215,3 +216,48 @@ button.chip[aria-pressed=true]{border-color:transparent;background:var(--acento-
 .iniciar{margin-top:18px;width:100%}
 .mandos{position:sticky;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;gap:10px;padding:16px 16px calc(16px + env(safe-area-inset-bottom));background:var(--fondo)}
 .mandos .boton{min-height:60px;font-size:17px}
+
+/* Recetario: pestañas y atajo */
+.pestanas{display:grid;grid-template-columns:1fr 1fr;margin-top:8px;border-bottom:1px solid var(--linea)}
+.pestanas a{position:relative;display:grid;place-items:center;min-height:48px;font-size:15px;font-weight:600;color:var(--suave)}
+.pestanas [aria-current=page]{color:var(--tinta)}
+.pestanas [aria-current=page]::after{content:"";position:absolute;left:50%;bottom:-1px;width:72px;height:3px;margin-left:-36px;border-radius:3px 3px 0 0;background:var(--acento)}
+.atajo{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 4px;font-weight:600;color:var(--acento)}
+.atajo .chevron{margin-left:auto;width:20px;height:20px;color:var(--suave)}
+.chips.envuelta{flex-wrap:wrap;overflow:visible;margin:12px 0 0;padding:0}
+.chips.envuelta .chip .i{width:16px;height:16px;margin-right:-4px;color:currentColor}
+.lo-tienes{color:var(--sobre-acento-suave)}
+
+/* Compra */
+.estado-lista{margin:8px 4px 0;font-size:14px;color:var(--suave)}
+.lista-compra .ing{align-items:center;gap:14px;min-height:56px;padding:10px 16px;border-bottom:0;text-align:left}
+.lista-compra>li+li{border-top:1px solid var(--linea)}
+.lista-compra .pasillo{padding:14px 16px 2px}
+.lista-compra .pasillo+li{border-top:0}
+.lista-compra .pasillo h3{font-size:13px;font-weight:600;color:var(--suave)}
+.lista-compra .texto-ing{flex:1;line-height:1.35}
+.para{display:block;margin-top:1px;font-size:13px;color:var(--suave)}
+.cant-compra{flex:none;font-size:15px;color:var(--suave);white-space:nowrap}
+.lista-compra .avatar{flex:none;box-shadow:none}
+.dias{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.dias button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:60px;border-radius:14px;background:var(--superficie);font-size:12px;font-weight:600;color:var(--suave)}
+.dias b{font-size:17px;color:var(--tinta);font-variant-numeric:tabular-nums}
+.dias [aria-pressed=true]{background:var(--acento);color:var(--sobre-acento)}
+.dias [aria-pressed=true] b{color:var(--sobre-acento)}
+.gen[aria-checked=true] .circulo{border-color:var(--acento);background:var(--acento);color:var(--sobre-acento)}
+.gen[aria-checked=true] .circulo .i{opacity:1}
+.gen[aria-checked=false] .texto-ing{color:var(--suave)}
+
+/* Lo comido */
+.leyenda small{display:block;font-size:13px;color:var(--suave)}
+.barras-dias{padding:10px 16px 12px}
+.barra-dia{display:grid;grid-template-columns:58px 1fr 54px;align-items:center;gap:10px;min-height:36px;font-size:14px}
+.barra-dia .etq{color:var(--suave)}
+.barra-dia.hoy .etq{color:var(--tinta);font-weight:700}
+.barra-dia .b{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--acento)}
+.barra-dia.plan .b{background:var(--plan)}
+.barra-dia .valor{text-align:right;font-weight:600}
+.barra-dia.plan .valor{font-weight:500;color:var(--suave)}
+.leyenda-barras{display:flex;gap:18px;margin-top:8px;padding-top:10px;border-top:1px solid var(--linea);font-size:13px;color:var(--suave)}
+.leyenda-barras i{display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;vertical-align:-1px;background:var(--acento)}
+.leyenda-barras i.plan{background:var(--plan)}
