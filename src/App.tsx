@@ -5,15 +5,28 @@ import { supabase } from './lib/supabase';
 import { Nav, type Seccion } from './componentes/Nav';
 import { Entrar } from './pantallas/Entrar';
 import { Cuenta } from './pantallas/Cuenta';
+import { Recetario } from './pantallas/Recetario';
+import { Receta } from './pantallas/Receta';
+import { Cocina } from './pantallas/Cocina';
+import { Nevera } from './pantallas/Nevera';
+import { RelojGlobal } from './componentes/Relojes';
+import { useAviso } from './componentes/Avisos';
+import { vigilarRelojes } from './lib/relojes';
 
-type Pantalla = { seccion: Seccion | null; titulo: string; publica?: boolean; nodo: ReactNode };
+type Pantalla = { seccion: Seccion | null; titulo: string; publica?: boolean; cocina?: boolean; nodo: ReactNode };
 
 // Rutas de la app. Las del recetario se ven también sin sesión.
-function resolver(camino: string): Pantalla {
+function resolver(camino: string, query: URLSearchParams): Pantalla {
+  let m: Record<string, string> | null;
   if (camino === '/') return { seccion: 'hoy', titulo: 'Hoy', nodo: <EnObras titulo="Hoy" conCuenta /> };
   if (camino === '/semana') return { seccion: 'semana', titulo: 'Semana', nodo: <EnObras titulo="Semana" /> };
-  if (camino === '/recetas') return { seccion: 'recetas', titulo: 'Recetario', publica: true, nodo: <EnObras titulo="Recetario" /> };
-  if (coincide('/recetas/:slug', camino)) return { seccion: null, titulo: 'Receta', publica: true, nodo: <EnObras titulo="Receta" /> };
+  if (camino === '/recetas') return { seccion: 'recetas', titulo: 'Recetario', publica: true, nodo: <Recetario /> };
+  if (camino === '/ingredientes') return { seccion: 'recetas', titulo: 'Ingredientes', publica: true, nodo: <EnObras titulo="Ingredientes" /> };
+  if (camino === '/nevera') return { seccion: null, titulo: 'Con lo que tengo', publica: true, nodo: <Nevera /> };
+  if ((m = coincide('/recetas/:slug', camino))) return { seccion: null, titulo: 'Receta', publica: true, nodo: <Receta key={m.slug} slug={m.slug} /> };
+  if ((m = coincide('/recetas/:slug/cocinar', camino))) return { seccion: null, titulo: 'Cocinando', publica: true, cocina: true, nodo: <Cocina key={m.slug} slug={m.slug} query={query} /> };
+  if ((m = coincide('/recetas/:slug/retocar', camino))) return { seccion: null, titulo: 'Retocar', nodo: <EnObras titulo="Retocar la receta" /> };
+  if (camino === '/anadir') return { seccion: null, titulo: 'Añadir', nodo: <EnObras titulo="Añadir al cuadrante" /> };
   if (camino === '/compra') return { seccion: 'compra', titulo: 'Compra', nodo: <EnObras titulo="Compra" /> };
   if (camino === '/cuenta') return { seccion: null, titulo: 'Cuenta', nodo: <Cuenta /> };
   if (camino === '/entrar') return { seccion: null, titulo: 'Entrar', publica: true, nodo: <Entrar /> };
@@ -24,7 +37,9 @@ export function App() {
   const { camino, query } = useRuta();
   const { sesion, cargando, sinAcceso } = useSesion();
   useScrollDeRuta(camino + query.toString());
-  const p = resolver(camino);
+  const p = resolver(camino, query);
+  const aviso = useAviso();
+  useEffect(() => vigilarRelojes((x) => aviso(`Listo: ${x.que.replace(/^Paso \d+: /, '')}`)), [aviso]);
   const titulo = !sesion && !cargando && !p.publica ? 'Entrar' : p.titulo;
   useEffect(() => { document.title = 'Chup Chup · ' + titulo; }, [titulo]);
 
@@ -36,6 +51,7 @@ export function App() {
     <>
       {p.nodo}
       {sesion && p.seccion && <Nav activa={p.seccion} />}
+      {!p.cocina && <RelojGlobal />}
     </>
   );
 }

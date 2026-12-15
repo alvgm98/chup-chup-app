@@ -73,7 +73,7 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 
 - [x] Base: React + Vite + TypeScript, supabase-js con los tipos `cc_`, inicio de sesión sin registro, navegación, PWA, proyecto nuevo de Vercel conectado al repo.
   Avisa al usuario de que añada la URL de Vercel a las Redirect URLs del proyecto `tandem` en Supabase (Authentication → URL Configuration).
-- [ ] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
+- [x] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
 - [ ] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
 - [ ] Cuadrante: Hoy y Semana.
 - [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.

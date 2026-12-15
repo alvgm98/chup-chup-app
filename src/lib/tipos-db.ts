@@ -995,6 +995,7 @@ export type Database = {
       }
       cc_mi_hogar: { Args: Record<PropertyKey, never>; Returns: string }
       cc_receta_json: { Args: { p_slug: string }; Returns: Json }
+      cc_recetario: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       cc_dificultad: "facil" | "media" | "dificil"
