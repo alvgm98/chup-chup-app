@@ -49,7 +49,7 @@ Proyecto Supabase **«tandem»** (ref `uhflxccisnlwdlsihhrh`). Es compartido con
 
 ### Estilo visual
 - El diseño se hace **desde cero**, con el skill Impeccable, antes de programar. El de la web antigua no es punto de partida.
-- Cuando esté decidido, el sistema visual vivirá en `DESIGN.md` y todo el código lo seguirá.
+- El sistema visual está en [`DESIGN.md`](DESIGN.md) (dirección «Lo de siempre») y todo el código lo sigue. Los prototipos de referencia están en `design/pantallas/`.
 - Nada que parezca hecho con IA: sin cajas con borde y fondo para todo, degradados, emojis decorativos ni textos de relleno.
 
 ## Recetas

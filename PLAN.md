@@ -59,12 +59,12 @@ Al empezar la fase 1, comprueba estos tres puntos y avisa si falta alguno.
 
 ## Fase 4 · Pantallas
 
-- [ ] Con `/impeccable shape` y la dirección elegida, prototipos HTML navegables en `design/pantallas/`, móvil primero (400 px), claro y oscuro, con datos reales:
+- [x] Con `/impeccable shape` y la dirección elegida, prototipos HTML navegables en `design/pantallas/`, móvil primero (400 px), claro y oscuro, con datos reales:
   Hoy, Semana (cuadrante), Receta, Modo cocina, Lista de la compra, Recetario, Ingredientes, Retoques de receta, Resumen de lo comido, Inicio de sesión.
   Lo que deba mostrar cada una sale de `PRODUCTO.md`.
 - ⛔ **Aprobación visual:** el usuario revisa las pantallas, de pocas en pocas. Cuando haya que elegir entre dos soluciones de interacción, pregúntalo con `AskUserQuestion`.
-- [ ] `/impeccable critique` sobre todo lo aprobado y aplica las mejoras claras.
-- [ ] Escribe `DESIGN.md` (tokens de color en claro y oscuro, tipografía, espaciado, componentes y reglas de uso) y enlázalo desde `CLAUDE.md`.
+- [x] `/impeccable critique` sobre todo lo aprobado y aplica las mejoras claras.
+- [x] Escribe `DESIGN.md` (tokens de color en claro y oscuro, tipografía, espaciado, componentes y reglas de uso) y enlázalo desde `CLAUDE.md`.
 - ⛔ **Aprobación visual:** el usuario aprueba el resultado final. A partir de aquí todo el código sigue `DESIGN.md`.
 
 ## Fase 5 · Construir la app (sin el usuario)

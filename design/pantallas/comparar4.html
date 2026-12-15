@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chup Chup · pantallas tras la crítica</title>
+<style>
+body{margin:0;padding:20px;background:#ececea;font:14px/1.4 system-ui,sans-serif;color:#1b1b1f}
+.fila{display:flex;gap:20px}
+.fila+.fila{margin-top:24px}
+figure{margin:0}
+figcaption{margin-bottom:8px;font-weight:600}
+iframe{display:block;width:400px;height:860px;border:0;border-radius:18px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<div class="fila">
+  <figure><figcaption>Hoy</figcaption><iframe src="index.html?tema=claro#hoy"></iframe></figure>
+  <figure><figcaption>Tocar una comida</figcaption><iframe src="index.html?tema=oscuro&amp;demo=hoja#hoy"></iframe></figure>
+  <figure><figcaption>Moverla</figcaption><iframe src="index.html?tema=claro&amp;demo=mover#semana"></iframe></figure>
+  <figure><figcaption>Receta sin foto</figcaption><iframe src="index.html?tema=claro#receta-wellington-de-solomillo-de-cerdo"></iframe></figure>
+  <figure><figcaption>Temporizador fuera de la cocina</figcaption><iframe src="index.html?tema=oscuro&amp;demo=reloj#receta-gyros-de-pollo"></iframe></figure>
+  <figure><figcaption>Cocina: ir a otra fase</figcaption><iframe src="index.html?tema=claro&amp;demo=fases#cocinar-gyros-de-pollo"></iframe></figure>
+  <figure><figcaption>Semana</figcaption><iframe src="index.html?tema=oscuro#semana"></iframe></figure>
+</div>
+<div class="fila">
+  <figure><figcaption>Compra sin conexión</figcaption><iframe src="index.html?tema=claro&amp;red=no&amp;demo=aviso#compra"></iframe></figure>
+  <figure><figcaption>Hacer la lista</figcaption><iframe src="index.html?tema=oscuro#compra-generar"></iframe></figure>
+  <figure><figcaption>Colocar sobras</figcaption><iframe src="index.html?tema=claro#sobras"></iframe></figure>
+  <figure><figcaption>Retocar: descartar cambios</figcaption><iframe src="index.html?tema=oscuro&amp;demo=dialogo#retocar-gyros-de-pollo"></iframe></figure>
+  <figure><figcaption>Nuevo ingrediente</figcaption><iframe src="index.html?tema=claro#nuevo-ingrediente"></iframe></figure>
+  <figure><figcaption>Con lo que tengo</figcaption><iframe src="index.html?tema=claro#nevera"></iframe></figure>
+  <figure><figcaption>Entrar</figcaption><iframe src="index.html?tema=oscuro#entrar"></iframe></figure>
+</div>
+</body>
+</html>
