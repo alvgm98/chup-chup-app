@@ -25,7 +25,8 @@ export function App() {
   const { sesion, cargando, sinAcceso } = useSesion();
   useScrollDeRuta(camino + query.toString());
   const p = resolver(camino);
-  useEffect(() => { document.title = 'Chup Chup · ' + p.titulo; }, [p.titulo]);
+  const titulo = !sesion && !cargando && !p.publica ? 'Entrar' : p.titulo;
+  useEffect(() => { document.title = 'Chup Chup · ' + titulo; }, [titulo]);
 
   if (cargando) return null;
   if (sesion && camino === '/entrar') return <Redirigir a="/" />;
