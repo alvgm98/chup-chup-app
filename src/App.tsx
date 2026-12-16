@@ -16,6 +16,7 @@ import { Hoy } from './pantallas/Hoy';
 import { Semana, Sobras } from './pantallas/Semana';
 import { Anadir } from './pantallas/Anadir';
 import { Compra, HacerLista } from './pantallas/Compra';
+import { Comido } from './pantallas/Comido';
 import { useAvisosHogar } from './lib/cuadrante';
 import { RelojGlobal } from './componentes/Relojes';
 import { useAviso } from './componentes/Avisos';
@@ -39,7 +40,7 @@ function resolver(camino: string, query: URLSearchParams): Pantalla {
   if ((m = coincide('/recetas/:slug/retocar', camino))) return { seccion: null, titulo: 'Retocar', nodo: <Retocar key={m.slug} slug={m.slug} /> };
   if (camino === '/anadir') return { seccion: null, titulo: 'Añadir', nodo: <Anadir key={query.toString()} query={query} /> };
   if (camino === '/sobras') return { seccion: null, titulo: 'Colocar sobras', nodo: <Sobras /> };
-  if (camino === '/comido') return { seccion: 'hoy', titulo: 'Lo comido', nodo: <EnObras titulo="Lo comido" /> };
+  if (camino === '/comido') return { seccion: null, titulo: 'Lo comido', nodo: <Comido key={query.toString()} query={query} /> };
   if (camino === '/compra') return { seccion: 'compra', titulo: 'Compra', nodo: <Compra /> };
   if (camino === '/compra/hacer') return { seccion: null, titulo: 'Hacer la lista', nodo: <HacerLista key={query.toString()} query={query} /> };
   if (camino === '/cuenta') return { seccion: null, titulo: 'Cuenta', nodo: <Cuenta /> };
@@ -74,19 +75,6 @@ export function App() {
 function Redirigir({ a }: { a: string }) {
   useEffect(() => navegar(a, { reemplazar: true }), [a]);
   return null;
-}
-
-function EnObras({ titulo, conCuenta }: { titulo: string; conCuenta?: boolean }) {
-  const { yo } = useSesion();
-  return (
-    <div className="pantalla">
-      <header className="barra">
-        <span className="hueco" />
-        {conCuenta && yo && <Enlace className="icono" a="/cuenta" aria-label="Cuenta"><span className={`avatar ${yo.color} grande`} aria-hidden="true">{yo.inicial}</span></Enlace>}
-      </header>
-      <div className="cabecera"><h1>{titulo}</h1><p>Esta parte llega en el siguiente bloque.</p></div>
-    </div>
-  );
 }
 
 function SinAcceso() {
