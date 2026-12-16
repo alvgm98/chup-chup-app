@@ -4,6 +4,7 @@ import { useSesion } from '../lib/sesion';
 import { normal } from '../lib/formato';
 import { kcalLista, tiempoLista, tipoTexto, TIPOS, useRecetario, type Receta, type TipoPlato } from '../lib/recetas';
 import { Icono } from '../componentes/Icono';
+import { Miniatura, Motivo } from '../componentes/Motivo';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 
 // Cabecera común del recetario: pestañas Recetas e Ingredientes.
@@ -53,7 +54,7 @@ export function Recetario() {
         {presentes.length > 1 && (
           <div className="chips" role="group" aria-label="Tipo">
             <button className="chip" onClick={() => setTipo(null)} aria-pressed={!tipo}>Todas</button>
-            {presentes.map((t) => <button key={t} className="chip" onClick={() => setTipo(tipo === t ? null : t)} aria-pressed={tipo === t}>{tipoTexto(t)}</button>)}
+            {presentes.map((t) => <button key={t} className="chip" onClick={() => setTipo(tipo === t ? null : t)} aria-pressed={tipo === t}><Motivo tipo={t} tam={20} trazo={1.5} />{tipoTexto(t)}</button>)}
           </div>
         )}
         <div className="seccion" style={{ marginTop: 12 }}>
@@ -66,6 +67,7 @@ export function Recetario() {
                   const va = r.variantes[0];
                   return (
                     <Enlace key={r.slug} className="fila" a={`/recetas/${r.slug}`}>
+                      <Miniatura r={r} />
                       <span className="texto">
                         <span className="t1" style={{ display: 'block' }}>{r.titulo}</span>
                         <span className="t2" style={{ display: 'block' }}>{tiempoLista(r, va)} · {kcalLista(r, va)}{r.variantes.length > 1 ? ` · ${r.variantes.length} formas` : ''}</span>

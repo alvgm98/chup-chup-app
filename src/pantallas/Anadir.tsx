@@ -12,6 +12,7 @@ import {
 import { Icono } from '../componentes/Icono';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 import { useAviso } from '../componentes/Avisos';
+import { Miniatura } from '../componentes/Motivo';
 import { urlNuevoIngrediente } from './Ingredientes';
 
 type Tipo = 'receta' | 'alimento' | 'fuera' | 'texto';
@@ -288,6 +289,7 @@ function ResultadosRecetas({ s, todas, ctx, alElegir, alSobra }: { s: Estado; to
     .flatMap((slug) => (slug && ctx.recetas.get(slug) ? [ctx.recetas.get(slug)!] : [])).slice(0, 3);
   const fila = (r: Receta) => (
     <button key={r.slug} className="fila" onClick={() => alElegir(r)}>
+      <Miniatura r={r} />
       <span className="texto"><span className="t1" style={{ display: 'block' }}>{r.titulo}</span><span className="t2" style={{ display: 'block' }}>{tiempoLista(r, r.variantes[0])} · {kcalLista(r, r.variantes[0])}</span></span>
     </button>
   );

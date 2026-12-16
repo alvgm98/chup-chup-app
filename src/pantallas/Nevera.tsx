@@ -5,6 +5,7 @@ import { useAjuste } from '../lib/ajustes';
 import { cambiarReceta } from '../lib/estado-receta';
 import { deVariante, useCatalogoNevera, useRecetario, type IngredienteNevera, type Receta, type Variante } from '../lib/recetas';
 import { Icono } from '../componentes/Icono';
+import { Miniatura } from '../componentes/Motivo';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 
 type Resultado = { r: Receta; va: Variante; f: string[]; usa: number };
@@ -79,6 +80,7 @@ export function Nevera() {
               <div className="tarjeta">
                 {xs.map((x) => (
                   <Enlace key={x.r.slug} className="fila" a={`/recetas/${x.r.slug}`} onClick={() => elegirVariante(x)}>
+                    <Miniatura r={x.r} />
                     <span className="texto">
                       <span className="t1" style={{ display: 'block' }}>{x.r.titulo}{x.r.variantes.length > 1 && x.va.nombre && <span className="suave" style={{ fontWeight: 400 }}> · {minus(x.va.nombre)}</span>}</span>
                       <span className="t2" style={{ display: 'block' }}>

@@ -9,6 +9,7 @@ import { cambiarReceta, marcarIngrediente, useEstadoReceta, useSeguir } from '..
 import { Icono } from '../componentes/Icono';
 import type { NombreIcono } from '../componentes/iconos';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
+import { Miniatura, Motivo } from '../componentes/Motivo';
 import { useAviso } from '../componentes/Avisos';
 
 export const NOTA_ICONO: Record<EtiquetaNota, NombreIcono> = { consejo: 'bombilla', truco: 'bombilla', variante: 'intercambiar', se_conserva: 'nevera', para_servir: 'cubiertos' };
@@ -85,13 +86,14 @@ function VistaReceta({ r }: { r: TReceta }) {
         </header>
         {r.foto && <img className="foto" src={r.foto} alt="" />}
         <main className="contenido">
+          {!r.foto && <Miniatura r={r} grande />}
           <h1>{r.titulo}</h1>
           {r.descripcion && <p className="descripcion">{r.descripcion}</p>}
           <div className="chips">
             <span className="chip"><Icono n="reloj" />{minutos(va.preparacion + va.coccion)}</span>
             {esperaTxt && <span className="chip">{mayus(esperaTxt)}</span>}
             <span className="chip"><Icono n="nivel" />{DIFICULTAD[va.dificultad]}</span>
-            {r.tipos.map((t) => <span key={t} className="chip">{tipoTexto(t)}</span>)}
+            {r.tipos.map((t) => <span key={t} className="chip"><Motivo tipo={t} tam={20} trazo={1.5} />{tipoTexto(t)}</span>)}
           </div>
           {r.variantes.length > 1 && (
             <div className="segmentado" role="group" aria-label="Cómo hacerla">

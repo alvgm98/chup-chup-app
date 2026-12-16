@@ -278,7 +278,7 @@ Plana, con capas por tono: fondo → superficie → superficie alta. Las sombras
 - **Píldora** (999 px): botones, chips, segmentados, indicador de navegación, interruptores.
 - **Tarjeta** (16 px): listas agrupadas, bloques de información, botón flotante, temporizadores.
 - **Campo** (14 px): campos de texto y días de la semana.
-- **Foto** (20 px): la foto de la receta, solo si la tiene. **Sin foto no hay hueco**: ni marco vacío ni icono de relleno.
+- **Foto** (20 px): la foto de la receta, si la tiene. **Sin foto, el dibujo de su tipo** (los de la web antigua, a petición del usuario): trazo fino en tinta suave sobre una superficie de 20 px de radio encima del título, y en las listas una miniatura de 48 px (12 px de radio) con la foto o el dibujo. El mismo dibujo, a 20 px, acompaña al tipo en los chips.
 - **Hoja** (28 px arriba): hojas inferiores y diálogos.
 - Iconos de trazo de 2 px, 24 px (18 px dentro de chips), esquinas redondeadas.
 
@@ -333,7 +333,7 @@ Una acción por pantalla, el paso en 23 px, «En este paso» con las cantidades 
 
 ### Don't:
 - **Don't** poner cajas con borde y fondo para todo, degradados, emojis decorativos ni textos de relleno.
-- **Don't** dejar huecos de relleno: sin foto no hay marco ni icono en su lugar.
+- **Don't** dejar marcos vacíos: sin foto va el dibujo del tipo, nunca un recuadro en blanco ni un icono genérico.
 - **Don't** usar el color de una persona o de un macro para otra cosa, ni pintar texto con esos colores.
 - **Don't** usar sombras de color: la sombra flotante es siempre neutra.
 - **Don't** cargar fuentes web ni iconos de paquetes: fuente del sistema e iconos SVG de trazo propios.

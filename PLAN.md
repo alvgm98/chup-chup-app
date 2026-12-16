@@ -149,7 +149,8 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     por Realtime Broadcast en el canal `cc-hogar-<hogar>` (solo una señal para recargar), sin tocar la publicación `supabase_realtime`, que no es `cc_`.
     Probado con un simulador local de `cc_comidas` en el navegador y, contra la base real, inserciones, `upsert` de comensales, trigger de sobras y borrado en cascada
     con RLS como el usuario de «Pruebas» (en una transacción deshecha).
-  - Pedido por el usuario a mitad del bloque: recuperar los logos SVG de las recetas de la web antigua.
-  - **Siguiente: logos SVG de las recetas y lista de la compra.** El guardado real de ingredientes, recetas y cuadrante sigue sin probar con sesión.
+  - Logos de la web antigua (pedido del usuario, 16-12-2026): el dibujo de cada tipo de plato (`src/componentes/Motivo.tsx`) en las filas de recetas
+    (o la foto si la hay), encima del título de una receta sin foto y en los chips de tipo. `DESIGN.md` actualizado.
+  - **Siguiente: lista de la compra.** El guardado real de ingredientes, recetas y cuadrante sigue sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.
