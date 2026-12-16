@@ -12,6 +12,10 @@ import { Nevera } from './pantallas/Nevera';
 import { Ingredientes, Ingrediente } from './pantallas/Ingredientes';
 import { EditarIngrediente } from './pantallas/EditarIngrediente';
 import { Retocar } from './pantallas/Retocar';
+import { Hoy } from './pantallas/Hoy';
+import { Semana, Sobras } from './pantallas/Semana';
+import { Anadir } from './pantallas/Anadir';
+import { useAvisosHogar } from './lib/cuadrante';
 import { RelojGlobal } from './componentes/Relojes';
 import { useAviso } from './componentes/Avisos';
 import { vigilarRelojes } from './lib/relojes';
@@ -21,8 +25,8 @@ type Pantalla = { seccion: Seccion | null; titulo: string; publica?: boolean; co
 // Rutas de la app. Las del recetario se ven también sin sesión.
 function resolver(camino: string, query: URLSearchParams): Pantalla {
   let m: Record<string, string> | null;
-  if (camino === '/') return { seccion: 'hoy', titulo: 'Hoy', nodo: <EnObras titulo="Hoy" conCuenta /> };
-  if (camino === '/semana') return { seccion: 'semana', titulo: 'Semana', nodo: <EnObras titulo="Semana" /> };
+  if (camino === '/') return { seccion: 'hoy', titulo: 'Hoy', nodo: <Hoy /> };
+  if (camino === '/semana') return { seccion: 'semana', titulo: 'Semana', nodo: <Semana query={query} /> };
   if (camino === '/recetas') return { seccion: 'recetas', titulo: 'Recetario', publica: true, nodo: <Recetario /> };
   if (camino === '/ingredientes') return { seccion: 'recetas', titulo: 'Ingredientes', publica: true, nodo: <Ingredientes /> };
   if (camino === '/ingredientes/nuevo') return { seccion: null, titulo: 'Nuevo ingrediente', nodo: <EditarIngrediente key={query.toString()} query={query} /> };
@@ -32,7 +36,9 @@ function resolver(camino: string, query: URLSearchParams): Pantalla {
   if ((m = coincide('/recetas/:slug', camino))) return { seccion: null, titulo: 'Receta', publica: true, nodo: <Receta key={m.slug} slug={m.slug} /> };
   if ((m = coincide('/recetas/:slug/cocinar', camino))) return { seccion: null, titulo: 'Cocinando', publica: true, cocina: true, nodo: <Cocina key={m.slug} slug={m.slug} query={query} /> };
   if ((m = coincide('/recetas/:slug/retocar', camino))) return { seccion: null, titulo: 'Retocar', nodo: <Retocar key={m.slug} slug={m.slug} /> };
-  if (camino === '/anadir') return { seccion: null, titulo: 'Añadir', nodo: <EnObras titulo="Añadir al cuadrante" /> };
+  if (camino === '/anadir') return { seccion: null, titulo: 'Añadir', nodo: <Anadir key={query.toString()} query={query} /> };
+  if (camino === '/sobras') return { seccion: null, titulo: 'Colocar sobras', nodo: <Sobras /> };
+  if (camino === '/comido') return { seccion: 'hoy', titulo: 'Lo comido', nodo: <EnObras titulo="Lo comido" /> };
   if (camino === '/compra') return { seccion: 'compra', titulo: 'Compra', nodo: <EnObras titulo="Compra" /> };
   if (camino === '/cuenta') return { seccion: null, titulo: 'Cuenta', nodo: <Cuenta /> };
   if (camino === '/entrar') return { seccion: null, titulo: 'Entrar', publica: true, nodo: <Entrar /> };
@@ -45,6 +51,7 @@ export function App() {
   useScrollDeRuta(camino + query.toString());
   const p = resolver(camino, query);
   const aviso = useAviso();
+  useAvisosHogar();
   useEffect(() => vigilarRelojes((x) => aviso(`Listo: ${x.que.replace(/^Paso \d+: /, '')}`)), [aviso]);
   const titulo = !sesion && !cargando && !p.publica ? 'Entrar' : p.titulo;
   useEffect(() => { document.title = 'Chup Chup · ' + titulo; }, [titulo]);

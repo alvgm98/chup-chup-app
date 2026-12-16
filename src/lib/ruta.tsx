@@ -37,6 +37,9 @@ export function useRuta() {
 }
 
 // Tras cada cambio de ruta: arriba del todo, o donde estabas si has vuelto atrás.
+// Si se llegó con «atrás»: entonces se respeta el scroll guardado.
+export const fueAtras = () => ultimoTipo === 'pop';
+
 export function useScrollDeRuta(clave: string) {
   useLayoutEffect(() => {
     const y = ultimoTipo === 'pop' ? ((history.state || {}) as Estado).y || 0 : 0;

@@ -75,7 +75,7 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
   Avisa al usuario de que añada la URL de Vercel a las Redirect URLs del proyecto `tandem` en Supabase (Authentication → URL Configuration).
 - [x] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
 - [x] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
-- [ ] Cuadrante: Hoy y Semana.
+- [x] Cuadrante: Hoy y Semana.
 - [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
 - [ ] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
 - [ ] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
@@ -144,6 +144,12 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     Pasillo propuesto por la categoría de Mercadona. Retocar guarda con `cc_guardar_receta`: probado que las 16 recetas salen idénticas sin cambios y que un borrador con
     cambios pasa todas sus comprobaciones (en una transacción deshecha). En un paso editado solo se conservan sus menciones y las de ingredientes nuevos; en un paso nuevo
     se detectan todas. Fotos en el bucket `cc_fotos` (migración `cc_fotos`), en WebP de 1600 px y ~200 KB hechas en el móvil, y en caché del service worker.
-  - **Siguiente: cuadrante (Hoy, Semana, añadir).** El guardado real de ingredientes y recetas sigue sin probar con sesión.
+  - Cuadrante (16-12-2026): Hoy (comidas, para preparar, en la nevera, lo comido), Semana (huecos, sobras sin colocar, se abre en hoy), hoja de cada comida
+    (raciones por persona, mover, quitar con deshacer), Añadir (receta, alimento, fuera, otro; sobras y nevera primero) y Colocar sobras. Sincronía entre los dos
+    por Realtime Broadcast en el canal `cc-hogar-<hogar>` (solo una señal para recargar), sin tocar la publicación `supabase_realtime`, que no es `cc_`.
+    Probado con un simulador local de `cc_comidas` en el navegador y, contra la base real, inserciones, `upsert` de comensales, trigger de sobras y borrado en cascada
+    con RLS como el usuario de «Pruebas» (en una transacción deshecha).
+  - Pedido por el usuario a mitad del bloque: recuperar los logos SVG de las recetas de la web antigua.
+  - **Siguiente: logos SVG de las recetas y lista de la compra.** El guardado real de ingredientes, recetas y cuadrante sigue sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.
