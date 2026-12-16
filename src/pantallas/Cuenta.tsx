@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '../lib/supabase';
 import { datos } from '../lib/consultas';
@@ -6,12 +7,30 @@ import { useTema, type Tema } from '../lib/tema';
 import { volver } from '../lib/ruta';
 import { Icono } from '../componentes/Icono';
 import { useAjuste } from '../lib/ajustes';
+import { activarAvisos, desactivarAvisos, useEstadoAvisos } from '../lib/avisos';
+import { useAviso } from '../componentes/Avisos';
 
 export function Cuenta() {
   const { yo, sesion } = useSesion();
   const [tema, setTema] = useTema();
   const [avisoRelojes, setAvisoRelojes] = useAjuste('avisos-temporizadores', true);
   const qc = useQueryClient();
+  const aviso = useAviso();
+  const [estado, mirar] = useEstadoAvisos();
+  const [ocupado, setOcupado] = useState(false);
+  async function cambiarAvisos(activar: boolean) {
+    setOcupado(true);
+    try {
+      if (activar) { await activarAvisos(); aviso('Avisos activados: te acaba de llegar uno de prueba'); }
+      else { await desactivarAvisos(); aviso('Avisos desactivados en este móvil'); }
+    } catch (e) {
+      const m = e instanceof Error ? e.message : '';
+      aviso(m === 'sin-permiso' ? 'Sin permiso no te pueden llegar avisos' : !navigator.onLine ? 'Sin conexión. Actívalos cuando vuelva la cobertura.' : 'No se han podido activar. Vuelve a probar.');
+    } finally {
+      setOcupado(false);
+      mirar();
+    }
+  }
 
   const vispera = useMutation({
     mutationFn: async (valor: boolean) => datos(await supabase.from('cc_miembros').update({ aviso_vispera: valor }).eq('usuario_id', yo!.usuario_id)),
@@ -46,7 +65,15 @@ export function Cuenta() {
         </section>
         <section className="seccion">
           <div className="seccion-cab"><h2>Avisos en este móvil</h2></div>
+          {estado === 'bloqueado' && <p className="aviso-campo" style={{ margin: '0 4px 10px' }}>Has bloqueado los avisos de Chup Chup. Para que te lleguen, permítelos en los ajustes del navegador.</p>}
+          {estado === 'no-soportado' && <p className="aviso-campo" style={{ margin: '0 4px 10px' }}>Este navegador no admite avisos. En el móvil, abre Chup Chup desde la app instalada.</p>}
           <div className="tarjeta">
+            {(estado === 'inactivo' || estado === 'activo') && (
+              <div className="fila">
+                <span className="texto"><span className="t1" style={{ display: 'block' }}>{estado === 'activo' ? 'Activados' : 'Desactivados'}</span><span className="t2" style={{ display: 'block' }}>{estado === 'activo' ? 'Llegan aunque la app esté cerrada' : 'Actívalos para que lleguen con la app cerrada'}</span></span>
+                <button className={estado === 'activo' ? 'boton texto' : 'boton tonal'} onClick={() => cambiarAvisos(estado !== 'activo')} disabled={ocupado}>{ocupado ? '…' : estado === 'activo' ? 'Desactivar' : 'Activar'}</button>
+              </div>
+            )}
             <div className="fila">
               <span className="texto"><span className="t1" style={{ display: 'block' }}>La víspera</span><span className="t2" style={{ display: 'block' }}>Por la noche, si mañana toca preparar algo el día antes</span></span>
               <button className="interruptor" role="switch" aria-checked={yo.aviso_vispera} onClick={() => vispera.mutate(!yo.aviso_vispera)} aria-label="Aviso la víspera" />

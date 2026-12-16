@@ -77,8 +77,8 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 - [x] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
 - [x] Cuadrante: Hoy y Semana.
 - [x] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
-- [ ] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
-- [ ] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
+- [x] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
+- [x] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
 
 ## Fase 6 · Auditoría y pulido
 
@@ -158,6 +158,15 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     (cola persistida, se reintenta hasta que entra). Arreglado de paso: los ids de recetas se guardaban en el móvil como `Map` y al reabrir la app fallaban.
     Probado con el simulador (dos personas, sin red y vuelta) y, contra la base real, con RLS como el usuario de «Pruebas» (en una transacción deshecha).
     Falta probarla con dos sesiones reales a la vez: necesita que el usuario entre.
-  - **Siguiente: resumen de lo comido y avisos.** El guardado real de ingredientes, recetas, cuadrante y listas sigue sin probar con sesión.
+  - Lo comido (16-12-2026): `/comido`, desde Hoy. Media de kcal al día de la semana, reparto de proteínas, hidratos y grasas y barras por día;
+    los días que faltan cuentan lo planificado y se distinguen. Solo los números de quien mira, sin objetivos.
+  - Avisos en el móvil (16-12-2026): Web Push propio (cifrado aes128gcm y firma VAPID con Web Crypto, comprobados contra la librería de referencia)
+    en la Edge Function `cc-avisos`. Claves VAPID y secreto del cron guardados solo en el servidor (`cc_ajustes_servidor`, con RLS y sin políticas).
+    Con permiso del usuario se activaron `pg_cron` y `pg_net` en tandem (migración `cc_avisos`): el trabajo `cc_avisos` mira cada 15 s si toca mandar
+    algo y `cc_vispera` prepara a las 19:30 UTC (20:30 en invierno) el aviso «Para mañana» de las recetas con pasos del día antes.
+    Los temporizadores suben su aviso al arrancar y lo retiran al pausar o terminar, así suenan con el móvil bloqueado; con la app delante no se repite.
+    En Cuenta, «Avisos en este móvil» los activa (llega uno de prueba) o desactiva. Probado: cron, función y borrado de avisos contra la base real, y la
+    sincronía de temporizadores con el simulador. Falta probar un aviso real en el móvil (el navegador del panel los tiene bloqueados).
+  - **Siguiente: fase 6.** El guardado real de ingredientes, recetas, cuadrante y listas, y dos sesiones a la vez, siguen sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.

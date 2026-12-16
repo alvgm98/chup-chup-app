@@ -28,6 +28,7 @@ Proyecto Supabase **«tandem»** (ref `uhflxccisnlwdlsihhrh`). Es compartido con
 - **Cambios de esquema, siempre por migración** en `supabase/migrations/` (nunca a mano en el panel ni con SQL suelto).
   Cada migración se copia también, con el mismo nombre de archivo, en el repo `alvgm98/tandem-app`.
 - RLS activado en todas las tablas `cc_`. Las políticas también llevan el prefijo (`cc_recetas_select`, …).
+- Excepción autorizada por el usuario (16-12-2026): las extensiones `pg_cron` y `pg_net` están activadas en tandem para los avisos. Sus trabajos de cron también llevan el prefijo (`cc_avisos`, `cc_vispera`).
 
 ### Usuarios
 - `auth.users` es común a todas las apps de Tandem. **No hay registro**: entramos con las cuentas de Tandem que ya existen.

@@ -22,6 +22,8 @@ const suscribir = (f: () => void) => { suscriptores.add(f); return () => suscrip
 export const claveReloj = (x: { slug: string; paso: number }) => `${x.slug}|${x.paso}`;
 export const quedaReloj = (x: Reloj, ahora = Date.now()) => (x.corriendo ? (x.fin - ahora) / 1000 : x.restante);
 export const useRelojes = () => useSyncExternalStore(suscribir, () => relojes);
+export const suscribirRelojes = (f: () => void) => { suscriptores.add(f); return () => { suscriptores.delete(f); }; };
+export const todosRelojes = () => relojes;
 export const relojDe = (slug: string, paso: number) => relojes.find((x) => x.slug === slug && x.paso === paso);
 
 const cambiar = (k: string, f: (x: Reloj) => Reloj | null) =>

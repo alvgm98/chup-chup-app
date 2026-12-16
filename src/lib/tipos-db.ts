@@ -16,6 +16,64 @@ export type Database = {
   }
   public: {
     Tables: {
+      cc_ajustes_servidor: {
+        Row: {
+          clave: string
+          valor: string
+        }
+        ComputedFields: never
+        Insert: {
+          clave: string
+          valor: string
+        }
+        Update: {
+          clave?: string
+          valor?: string
+        }
+        Relationships: []
+      }
+      cc_avisos: {
+        Row: {
+          clave: string
+          creado: string
+          cuando: string
+          cuerpo: string
+          id: string
+          titulo: string
+          url: string
+          usuario_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          clave: string
+          creado?: string
+          cuando: string
+          cuerpo?: string
+          id?: string
+          titulo: string
+          url?: string
+          usuario_id?: string
+        }
+        Update: {
+          clave?: string
+          creado?: string
+          cuando?: string
+          cuerpo?: string
+          id?: string
+          titulo?: string
+          url?: string
+          usuario_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cc_avisos_usuario_id_fkey"
+            columns: ["usuario_id"]
+            isOneToOne: false
+            referencedRelation: "cc_miembros"
+            referencedColumns: ["usuario_id"]
+          },
+        ]
+      }
       cc_comensales: {
         Row: {
           cantidad: number | null
@@ -804,6 +862,39 @@ export type Database = {
         }
         Relationships: []
       }
+      cc_suscripciones: {
+        Row: {
+          auth: string
+          creado: string
+          endpoint: string
+          p256dh: string
+          usuario_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          auth: string
+          creado?: string
+          endpoint: string
+          p256dh: string
+          usuario_id: string
+        }
+        Update: {
+          auth?: string
+          creado?: string
+          endpoint?: string
+          p256dh?: string
+          usuario_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cc_suscripciones_usuario_id_fkey"
+            columns: ["usuario_id"]
+            isOneToOne: false
+            referencedRelation: "cc_miembros"
+            referencedColumns: ["usuario_id"]
+          },
+        ]
+      }
       cc_tiendas: {
         Row: {
           id: string
@@ -991,6 +1082,10 @@ export type Database = {
       }
     }
     Functions: {
+      cc_disparar_avisos: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       cc_es_miembro: { Args: Record<PropertyKey, never>; Returns: boolean }
       cc_gramos: {
         Args: {
@@ -1002,11 +1097,19 @@ export type Database = {
         Returns: number
       }
       cc_guardar_receta: { Args: { p: Json }; Returns: string }
+      cc_guardar_suscripcion: {
+        Args: { p_auth: string; p_endpoint: string; p_p256dh: string }
+        Returns: undefined
+      }
       cc_ids_variantes: {
         Args: { p_lista: Json; p_receta: string }
         Returns: string[]
       }
       cc_mi_hogar: { Args: Record<PropertyKey, never>; Returns: string }
+      cc_preparar_vispera: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       cc_receta_json: { Args: { p_slug: string }; Returns: Json }
       cc_recetario: { Args: Record<PropertyKey, never>; Returns: Json }
     }

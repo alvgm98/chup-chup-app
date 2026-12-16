@@ -53,6 +53,8 @@ export default defineConfig({
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
+        // Avisos por Web Push (temporizadores con el móvil bloqueado y la víspera).
+        importScripts: ['sw-avisos.js'],
         // Las fotos de las recetas, en cuanto se ven una vez, también sin cobertura.
         runtimeCaching: [{
           urlPattern: /\/storage\/v1\/object\/public\/cc_fotos\//,

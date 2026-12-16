@@ -21,6 +21,7 @@ import { useAvisosHogar } from './lib/cuadrante';
 import { RelojGlobal } from './componentes/Relojes';
 import { useAviso } from './componentes/Avisos';
 import { vigilarRelojes } from './lib/relojes';
+import { vigilarAvisos } from './lib/avisos';
 
 type Pantalla = { seccion: Seccion | null; titulo: string; publica?: boolean; cocina?: boolean; nodo: ReactNode };
 
@@ -56,6 +57,8 @@ export function App() {
   const aviso = useAviso();
   useAvisosHogar();
   useEffect(() => vigilarRelojes((x) => aviso(`Listo: ${x.que.replace(/^Paso \d+: /, '')}`)), [aviso]);
+  const conSesion = !!sesion;
+  useEffect(() => (conSesion ? vigilarAvisos() : undefined), [conSesion]);
   const titulo = !sesion && !cargando && !p.publica ? 'Entrar' : p.titulo;
   useEffect(() => { document.title = 'Chup Chup · ' + titulo; }, [titulo]);
 
