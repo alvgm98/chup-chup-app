@@ -239,6 +239,7 @@ export type Database = {
           creado: string
           creado_por: string | null
           densidad: number | null
+          envase: string | null
           fibra: number | null
           fuente: Database["public"]["Enums"]["cc_fuente_macros"]
           fuente_detalle: string | null
@@ -263,6 +264,7 @@ export type Database = {
           creado?: string
           creado_por?: string | null
           densidad?: number | null
+          envase?: string | null
           fibra?: number | null
           fuente: Database["public"]["Enums"]["cc_fuente_macros"]
           fuente_detalle?: string | null
@@ -286,6 +288,7 @@ export type Database = {
           creado?: string
           creado_por?: string | null
           densidad?: number | null
+          envase?: string | null
           fibra?: number | null
           fuente?: Database["public"]["Enums"]["cc_fuente_macros"]
           fuente_detalle?: string | null
@@ -330,6 +333,7 @@ export type Database = {
           lista_id: string
           marcado: boolean
           marcado_en: string | null
+          marcado_por: string | null
           nota: string | null
           pasillo_id: string | null
           texto: string
@@ -347,6 +351,7 @@ export type Database = {
           lista_id: string
           marcado?: boolean
           marcado_en?: string | null
+          marcado_por?: string | null
           nota?: string | null
           pasillo_id?: string | null
           texto: string
@@ -363,6 +368,7 @@ export type Database = {
           lista_id?: string
           marcado?: boolean
           marcado_en?: string | null
+          marcado_por?: string | null
           nota?: string | null
           pasillo_id?: string | null
           texto?: string
@@ -383,6 +389,13 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "cc_listas"
             referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cc_lista_items_marcado_por_fkey"
+            columns: ["marcado_por"]
+            isOneToOne: false
+            referencedRelation: "cc_miembros"
+            referencedColumns: ["usuario_id"]
           },
           {
             foreignKeyName: "cc_lista_items_pasillo_id_tienda_id_fkey"

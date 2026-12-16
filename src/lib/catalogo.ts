@@ -13,7 +13,7 @@ export type Ingrediente = {
   kcal: number; proteinas: number; hidratos: number; grasas: number;
   fibra: number | null; azucares: number | null; saturadas: number | null; sal: number | null; densidad: number | null;
   fuente: Fuente; fuente_detalle: string | null;
-  tienda_id: string | null; pasillo_id: string | null;
+  tienda_id: string | null; pasillo_id: string | null; envase: string | null;
   tienda: { nombre: string } | null; pasillo: { nombre: string; orden: number } | null;
   cc_equivalencias: Equivalencia[];
 };
@@ -95,7 +95,7 @@ export const pasilloDeCategoria = (categoria?: string) => (categoria ? PASILLOS.
 export type DatosIngrediente = {
   id?: string; nombre: string; kcal: number; proteinas: number; hidratos: number; grasas: number;
   fibra?: number | null; azucares?: number | null; saturadas?: number | null; sal?: number | null;
-  fuente: Fuente; fuente_detalle?: string | null; tienda_id: string | null; pasillo_id: string | null;
+  fuente: Fuente; fuente_detalle?: string | null; tienda_id: string | null; pasillo_id: string | null; envase: string | null;
   equivalencias: Equivalencia[];
 };
 

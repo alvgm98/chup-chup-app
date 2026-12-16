@@ -29,21 +29,24 @@ export function useComidas(desde: string, hasta: string) {
 
 // Ids de recetas y variantes (el recetario va por slugs; cc_comidas, por ids).
 export type Ids = { receta: Map<string, { slug: string; variantes: Map<string, string> }>; variante: Map<string, { receta: string; slug: string }> };
+type FilaVariante = { id: string; slug: string; receta_id: string; cc_recetas: { slug: string } };
+// Lo que se guarda en el móvil son las filas tal cual (los Map no sobreviven a IndexedDB); los Map se montan al leer.
+function montarIds(vs: FilaVariante[]): Ids {
+  const ids: Ids = { receta: new Map(), variante: new Map() };
+  for (const v of vs) {
+    const r = ids.receta.get(v.receta_id) || { slug: v.cc_recetas.slug, variantes: new Map() };
+    r.variantes.set(v.slug, v.id);
+    ids.receta.set(v.receta_id, r);
+    ids.variante.set(v.id, { receta: v.cc_recetas.slug, slug: v.slug });
+  }
+  return ids;
+}
 export function useIdsRecetas() {
   return useQuery({
     queryKey: ['ids-recetas'],
     staleTime: 60 * 60_000,
-    queryFn: async () => {
-      const vs = datos(await supabase.from('cc_variantes').select('id, slug, receta_id, cc_recetas(slug)')) as unknown as { id: string; slug: string; receta_id: string; cc_recetas: { slug: string } }[];
-      const ids: Ids = { receta: new Map(), variante: new Map() };
-      for (const v of vs) {
-        const r = ids.receta.get(v.receta_id) || { slug: v.cc_recetas.slug, variantes: new Map() };
-        r.variantes.set(v.slug, v.id);
-        ids.receta.set(v.receta_id, r);
-        ids.variante.set(v.id, { receta: v.cc_recetas.slug, slug: v.slug });
-      }
-      return ids;
-    },
+    queryFn: async () => datos(await supabase.from('cc_variantes').select('id, slug, receta_id, cc_recetas(slug)')) as unknown as FilaVariante[],
+    select: montarIds,
   });
 }
 export const idsDeSlug = (ids: Ids, slug: string, v: string) => {

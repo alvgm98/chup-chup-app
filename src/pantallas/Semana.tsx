@@ -36,7 +36,7 @@ export function Semana({ query }: { query: URLSearchParams }) {
 
   const cabecera = (
     <>
-      <header className="barra"><span className="hueco" /><Enlace className="boton texto" a="/compra"><Icono n="compra" />Hacer la lista</Enlace></header>
+      <header className="barra"><span className="hueco" /><Enlace className="boton texto" a={`/compra/hacer?semana=${lunes}`}><Icono n="compra" />Hacer la lista</Enlace></header>
       <div className="cabecera"><h1>Semana</h1></div>
       <div className="selector-semana">
         <button className="icono" onClick={() => irA(sumarDias(lunes, -7))} aria-label="Semana anterior"><Icono n="izquierda" /></button>

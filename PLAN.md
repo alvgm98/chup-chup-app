@@ -76,7 +76,7 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 - [x] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
 - [x] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
 - [x] Cuadrante: Hoy y Semana.
-- [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
+- [x] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
 - [ ] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
 - [ ] Al terminar cada bloque, da al usuario la URL y qué puede probar ya. No esperes su respuesta para seguir; si después cuenta algo que falla, arréglalo antes de continuar.
 
@@ -151,6 +151,13 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     con RLS como el usuario de «Pruebas» (en una transacción deshecha).
   - Logos de la web antigua (pedido del usuario, 16-12-2026): el dibujo de cada tipo de plato (`src/componentes/Motivo.tsx`) en las filas de recetas
     (o la foto si la hay), encima del título de una receta sin foto y en los chips de tipo. `DESIGN.md` actualizado.
-  - **Siguiente: lista de la compra.** El guardado real de ingredientes, recetas y cuadrante sigue sin probar con sesión.
+  - Lista de la compra (16-12-2026): Compra (listas comunes o tuyas, por tienda y pasillo, añadir del catálogo o como texto, marcar con quién lo cogió,
+    «En el carro», terminar la compra con deshacer) y Hacer la lista (días del cuadrante, sin sobras; quitar lo que ya tienes; lo que ya está en la lista
+    empieza quitado y, si se vuelve a marcar, suma). Cantidades en lo que se compra con la columna `envase` del catálogo (migración `cc_lista_compra`,
+    con los tamaños de Mercadona) y «Se compra por» en el alta de ingredientes. Los cambios se ven al momento y se envían en orden, también sin cobertura
+    (cola persistida, se reintenta hasta que entra). Arreglado de paso: los ids de recetas se guardaban en el móvil como `Map` y al reabrir la app fallaban.
+    Probado con el simulador (dos personas, sin red y vuelta) y, contra la base real, con RLS como el usuario de «Pruebas» (en una transacción deshecha).
+    Falta probarla con dos sesiones reales a la vez: necesita que el usuario entre.
+  - **Siguiente: resumen de lo comido y avisos.** El guardado real de ingredientes, recetas, cuadrante y listas sigue sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.

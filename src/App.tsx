@@ -15,6 +15,7 @@ import { Retocar } from './pantallas/Retocar';
 import { Hoy } from './pantallas/Hoy';
 import { Semana, Sobras } from './pantallas/Semana';
 import { Anadir } from './pantallas/Anadir';
+import { Compra, HacerLista } from './pantallas/Compra';
 import { useAvisosHogar } from './lib/cuadrante';
 import { RelojGlobal } from './componentes/Relojes';
 import { useAviso } from './componentes/Avisos';
@@ -39,7 +40,8 @@ function resolver(camino: string, query: URLSearchParams): Pantalla {
   if (camino === '/anadir') return { seccion: null, titulo: 'Añadir', nodo: <Anadir key={query.toString()} query={query} /> };
   if (camino === '/sobras') return { seccion: null, titulo: 'Colocar sobras', nodo: <Sobras /> };
   if (camino === '/comido') return { seccion: 'hoy', titulo: 'Lo comido', nodo: <EnObras titulo="Lo comido" /> };
-  if (camino === '/compra') return { seccion: 'compra', titulo: 'Compra', nodo: <EnObras titulo="Compra" /> };
+  if (camino === '/compra') return { seccion: 'compra', titulo: 'Compra', nodo: <Compra /> };
+  if (camino === '/compra/hacer') return { seccion: null, titulo: 'Hacer la lista', nodo: <HacerLista key={query.toString()} query={query} /> };
   if (camino === '/cuenta') return { seccion: null, titulo: 'Cuenta', nodo: <Cuenta /> };
   if (camino === '/entrar') return { seccion: null, titulo: 'Entrar', publica: true, nodo: <Entrar /> };
   return { seccion: null, titulo: 'No existe', publica: true, nodo: <NoExiste /> };

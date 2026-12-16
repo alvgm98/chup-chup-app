@@ -20,7 +20,7 @@ export const persistente = createAsyncStoragePersister({
   throttleTime: 1000,
 });
 
-export const opcionesPersistencia = { persister: persistente, maxAge: SEMANA, buster: 'v1' };
+export const opcionesPersistencia = { persister: persistente, maxAge: SEMANA, buster: 'v2' };
 
 // Lanza el error de Supabase como excepción para que TanStack Query lo trate como tal.
 export function datos<T>(r: { data: T; error: { message: string } | null }): T {

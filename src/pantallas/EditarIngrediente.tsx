@@ -62,6 +62,7 @@ function Formulario({ i, tiendas, nombreInicial, vuelta, volverConAlimento }: Pr
   const [elegirPasillo, setElegirPasillo] = useState(false);
   const [equivs, setEquivs] = useState<Equivalencia[] | null>(i ? i.cc_equivalencias : null);
   const [nuevaEq, setNuevaEq] = useState<{ unidad: string; gramos: string } | null>(null);
+  const [envase, setEnvase] = useState<string | null | undefined>(i ? i.envase : undefined); // undefined: aún sin elegir
   const [error, setError] = useState('');
 
   const buscado = useRetrasado(nombre, 500);
@@ -91,6 +92,9 @@ function Formulario({ i, tiendas, nombreInicial, vuelta, volverConAlimento }: Pr
   const pasillo = tienda?.cc_pasillos.find((p) => p.id === pasilloId);
   const verChips = elegirPasillo || !pasillo;
   const equivsVistas = equivs || (x?.envase ? [x.envase] : []);
+  // Sin elegir, se compra por el envase de Mercadona si lo hay, y si no, a peso.
+  const envaseVisto = envase !== undefined ? envase : x?.envase ? x.envase.unidad : null;
+  const envaseValido = envaseVisto === 'g' || equivsVistas.some((e) => e.unidad === envaseVisto) ? envaseVisto : null;
   const manual = elegida === 'mano';
   const valoresOk = ['kcal', 'p', 'h', 'g'].every((k) => decimal(mano[k as keyof typeof mano]) >= 0);
   const puede = !!nombre.trim() && (manual ? valoresOk : !!x) && !guardar.isPending;
@@ -104,7 +108,7 @@ function Formulario({ i, tiendas, nombreInicial, vuelta, volverConAlimento }: Pr
       : i && !cambiaronValores
         ? { kcal: i.kcal, proteinas: i.proteinas, hidratos: i.hidratos, grasas: i.grasas, fibra: i.fibra, azucares: i.azucares, saturadas: i.saturadas, sal: i.sal, fuente: i.fuente, fuente_detalle: i.fuente_detalle }
         : { kcal: decimal(mano.kcal), proteinas: decimal(mano.p), hidratos: decimal(mano.h), grasas: decimal(mano.g), fibra: null, azucares: null, saturadas: null, sal: null, fuente: 'etiqueta' as const, fuente_detalle: null };
-    const d: DatosIngrediente = { id: i?.id, nombre: n, ...vals, tienda_id: tiendaId, pasillo_id: tiendaId ? pasilloId : null, equivalencias: equivsVistas };
+    const d: DatosIngrediente = { id: i?.id, nombre: n, ...vals, tienda_id: tiendaId, pasillo_id: tiendaId ? pasilloId : null, envase: envaseValido, equivalencias: equivsVistas };
     try {
       await guardar.mutateAsync(d);
     } catch (e) {
@@ -231,6 +235,18 @@ function Formulario({ i, tiendas, nombreInicial, vuelta, volverConAlimento }: Pr
               <button className="boton texto" style={{ marginTop: 4 }} onClick={() => setNuevaEq({ unidad: '', gramos: '' })}><Icono n="mas" />Añadir equivalencia</button>
             )}
             <p className="suave" style={{ margin: '8px 4px 0', fontSize: 13 }}>Cuánto pesa 1 unidad, 1 diente, 1 cda o 1 lata, para calcular los macros de las recetas.</p>
+          </section>
+
+          <section className="seccion">
+            <div className="seccion-cab"><h2>Se compra por</h2></div>
+            <div className="chips envuelta" role="group" aria-label="Se compra por" style={{ marginTop: 0 }}>
+              <button className="chip" onClick={() => setEnvase('g')} aria-pressed={envaseValido === 'g'}>A peso</button>
+              {equivsVistas.filter((e) => !['cda', 'cdta', 'diente', 'pizca'].includes(e.unidad)).map((e) => (
+                <button key={e.unidad} className="chip" onClick={() => setEnvase(e.unidad)} aria-pressed={envaseValido === e.unidad}>{e.unidad === 'ud' ? 'Unidades' : mayus(nombreUnidad(e.unidad))}</button>
+              ))}
+              <button className="chip" onClick={() => setEnvase(null)} aria-pressed={envaseValido === null}>Lo que pidan</button>
+            </div>
+            <p className="suave" style={{ margin: '8px 4px 0', fontSize: 13 }}>Cómo sale en la lista de la compra: «2 latas», «500 g» o lo que pidan las recetas. Para comprar por lata o bote, añade antes su equivalencia.</p>
           </section>
           {error && <p className="error" role="alert" style={{ marginTop: 16 }}>{error}</p>}
         </main>

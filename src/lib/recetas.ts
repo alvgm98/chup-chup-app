@@ -64,7 +64,7 @@ export const macrosDe = (r: Receta, va: Variante): Macros => r.macros[va.slug] |
 export const unidades = (r: Receta, n: number) =>
   r.rinde ? `${fraccion(n)} ${n > 1 ? r.rinde.plural : r.rinde.nombre}` : `${fraccion(n)} ${n > 1 ? 'raciones' : 'ración'}`;
 
-function cantidad(l: LineaIngrediente, factor: number) {
+export function cantidad(l: Pick<LineaIngrediente, 'cantidad' | 'unidad'>, factor: number) {
   if (l.cantidad == null) return '';
   const q = l.cantidad * factor;
   const u = l.unidad;
