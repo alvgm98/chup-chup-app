@@ -9,7 +9,8 @@ const SEMANA = 1000 * 60 * 60 * 24 * 7;
 export const clienteConsultas = new QueryClient({
   defaultOptions: {
     queries: { gcTime: SEMANA, staleTime: 60_000, networkMode: 'offlineFirst', retry: 2 },
-    mutations: { networkMode: 'offlineFirst', retry: 3 },
+    // Solo se reintenta si falló la conexión: un error de la base de datos no se arregla repitiendo.
+    mutations: { networkMode: 'offlineFirst', retry: (n, e) => n < 3 && /fetch|network|load failed/i.test(e.message) },
   },
 });
 

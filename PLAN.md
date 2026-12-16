@@ -74,7 +74,7 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 - [x] Base: React + Vite + TypeScript, supabase-js con los tipos `cc_`, inicio de sesión sin registro, navegación, PWA, proyecto nuevo de Vercel conectado al repo.
   Avisa al usuario de que añada la URL de Vercel a las Redirect URLs del proyecto `tandem` en Supabase (Authentication → URL Configuration).
 - [x] Recetario, receta y modo cocina (pantalla siempre encendida, temporizadores con aviso). Recetario y recetas, visibles sin sesión.
-- [ ] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
+- [x] Ingredientes (alta rápida con macros propuestos desde mercaapi o BEDCA; Edge Function `cc_` si mercaapi no se puede llamar desde el navegador) y retoques de receta.
 - [ ] Cuadrante: Hoy y Semana.
 - [ ] Lista de la compra, generada desde el cuadrante, en tiempo real entre los dos y usable con mala cobertura. Pruébala con dos sesiones a la vez.
 - [ ] Resumen de lo comido (sin objetivos) y avisos en el móvil: la víspera y temporizadores con el móvil bloqueado.
@@ -140,7 +140,10 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     los huecos vacíos de Semana en otro orden que en Hoy, preguntar para quién es una ración de sobras y la barra de lo planificado a 1,7:1.
 - **Fase 5 (15-12-2026), en curso:** app en https://chup-chup.vercel.app (proyecto Vercel `chup-chup`, variables `VITE_SUPABASE_*`). Hechos y publicados la base y el recetario
   (recetario, receta, modo cocina con temporizadores y la nevera; migración `cc_recetario`, tarta de queso con `rinde`). Enrutador propio (History API), caché de consultas en IndexedDB.
-  - **Siguiente: ingredientes y retoques.** mercaapi no manda cabeceras CORS: hace falta un proxy (función de Vercel en `api/`, y quitar `api/` de la reescritura de `vercel.json`).
-    Pasillo propuesto a partir de `category.name` de mercaapi. Retoques con `cc_guardar_receta`, volviendo a detectar las menciones al guardar; fotos en el bucket `cc_fotos` (migración pendiente).
+  - Ingredientes y retoques (16-12-2026): mercaapi va por la función de Vercel `api/mercaapi.ts` (no manda CORS; en desarrollo la sirve un middleware de Vite).
+    Pasillo propuesto por la categoría de Mercadona. Retocar guarda con `cc_guardar_receta`: probado que las 16 recetas salen idénticas sin cambios y que un borrador con
+    cambios pasa todas sus comprobaciones (en una transacción deshecha). En un paso editado solo se conservan sus menciones y las de ingredientes nuevos; en un paso nuevo
+    se detectan todas. Fotos en el bucket `cc_fotos` (migración `cc_fotos`), en WebP de 1600 px y ~200 KB hechas en el móvil, y en caché del service worker.
+  - **Siguiente: cuadrante (Hoy, Semana, añadir).** El guardado real de ingredientes y recetas sigue sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.

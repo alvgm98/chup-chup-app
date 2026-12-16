@@ -11,7 +11,7 @@ import type { NombreIcono } from '../componentes/iconos';
 import { Cargando, ErrorCarga } from '../componentes/Estados';
 import { useAviso } from '../componentes/Avisos';
 
-const NOTA_ICONO: Record<EtiquetaNota, NombreIcono> = { consejo: 'bombilla', truco: 'bombilla', variante: 'intercambiar', se_conserva: 'nevera', para_servir: 'cubiertos' };
+export const NOTA_ICONO: Record<EtiquetaNota, NombreIcono> = { consejo: 'bombilla', truco: 'bombilla', variante: 'intercambiar', se_conserva: 'nevera', para_servir: 'cubiertos' };
 
 export function TextoPaso({ texto }: { texto: string }) {
   return <>{trozosPaso(texto).map((t, k) => (t.clave ? <span key={k} className="mencion">{t.texto}</span> : t.texto))}</>;
