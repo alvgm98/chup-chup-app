@@ -173,6 +173,10 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
   anillo de foco como los demás campos; en las hojas el foco de teclado no se sale y Escape cierra solo la de arriba. Se quedan como están, por ser diseño
   aprobado: el dibujo del tipo encima del título de una receta sin foto y el logo de Entrar (el detector los marca como «icono en caja»), y los tamaños de
   letra intermedios (13, 15, 17 px…) que `DESIGN.md` no lista.
-  - **Siguiente: aprobación visual de la fase 6 y fase 7.** El guardado real de ingredientes, recetas, cuadrante y listas, y dos sesiones a la vez, siguen sin probar con sesión.
+  - El usuario aprobó los dos cambios visibles (16-12-2026). Fase 6 cerrada.
+- **Fase 7, en espera (16-12-2026):** el usuario quiere probar antes la app en el móvil. No se toca `alvgm98/chup-chup` hasta que diga que la app nueva
+  ya cubre lo que usaban de la web antigua.
+  - **Siguiente: cuando el usuario lo confirme, fase 7.** Siguen sin probar con sesión el guardado real de ingredientes, recetas, cuadrante y listas,
+    dos sesiones a la vez y un aviso real en el móvil.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.
