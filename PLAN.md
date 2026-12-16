@@ -82,8 +82,8 @@ Cada bloque termina publicado en Vercel (despliegue en READY) y probado por ti e
 
 ## Fase 6 · Auditoría y pulido
 
-- [ ] `/impeccable audit` en móvil y escritorio, claro y oscuro: accesibilidad, contraste, tamaños táctiles, estados vacíos, de carga y de error, coherencia con `DESIGN.md`.
-- [ ] Arregla lo técnico directamente.
+- [x] `/impeccable audit` en móvil y escritorio, claro y oscuro: accesibilidad, contraste, tamaños táctiles, estados vacíos, de carga y de error, coherencia con `DESIGN.md`.
+- [x] Arregla lo técnico directamente.
 - ⛔ **Aprobación visual:** los cambios que se vean (`/impeccable polish`), con capturas de antes y después.
 
 ## Fase 7 · Relevo de la web antigua
@@ -167,6 +167,12 @@ Decisiones y pendientes de cada fase, para la sesión siguiente.
     Los temporizadores suben su aviso al arrancar y lo retiran al pausar o terminar, así suenan con el móvil bloqueado; con la app delante no se repite.
     En Cuenta, «Avisos en este móvil» los activa (llega uno de prueba) o desactiva. Probado: cron, función y borrado de avisos contra la base real, y la
     sincronía de temporizadores con el simulador. Falta probar un aviso real en el móvil (el navegador del panel los tiene bloqueados).
-  - **Siguiente: fase 6.** El guardado real de ingredientes, recetas, cuadrante y listas, y dos sesiones a la vez, siguen sin probar con sesión.
+- **Fase 6 (16-12-2026):** auditoría en 16 pantallas, a 400 px y 1280 px, claro y oscuro (con el simulador). Sin fallos de contraste, de nombres accesibles,
+  de etiquetas ni desbordes; carga, vacío y error cubiertos en todas. Arreglado: zona táctil de 48 px en los enlaces de cabecera de sección, «Empezar» de Hoy,
+  «Colocar», los interruptores de Cuenta y «Quitar» de Retocar (sin cambio visible); el stepper de Raciones en Retocar ya no se encoge; el buscador enseña el
+  anillo de foco como los demás campos; en las hojas el foco de teclado no se sale y Escape cierra solo la de arriba. Se quedan como están, por ser diseño
+  aprobado: el dibujo del tipo encima del título de una receta sin foto y el logo de Entrar (el detector los marca como «icono en caja»), y los tamaños de
+  letra intermedios (13, 15, 17 px…) que `DESIGN.md` no lista.
+  - **Siguiente: aprobación visual de la fase 6 y fase 7.** El guardado real de ingredientes, recetas, cuadrante y listas, y dos sesiones a la vez, siguen sin probar con sesión.
   - Sin sesión no se pueden probar las pantallas con datos del hogar: pedir al usuario que entre (mejor con la cuenta «Prueba») en el panel del navegador en `localhost:5173`.
   - El service worker no se registra en el panel del navegador desde vercel.app (sí en `localhost:4173` con `vite preview`): comprobar la instalación en el móvil.

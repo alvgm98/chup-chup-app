@@ -70,7 +70,7 @@ export function Semana({ query }: { query: URLSearchParams }) {
             <b>{pendientes.length > 1 ? `${pendientes.length} sobras sin colocar` : 'Sobras sin colocar'}</b>
             {pendientes.length > 1 ? 'La más próxima: ' : ''}{cantidadReceta(prox.r, prox.quedan)} de {minus(prox.r.titulo)}, {deEl(prox.origen.momento)} {delDia(prox.origen.fecha)}
           </p>
-          <Enlace className="boton" a="/sobras" style={{ minHeight: 40, padding: '0 16px', fontSize: 14 }}>Colocar</Enlace>
+          <Enlace className="boton compacto" a="/sobras">Colocar</Enlace>
         </div>
       )}
       <main>
