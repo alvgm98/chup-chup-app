@@ -23,11 +23,13 @@ export async function GET(request: Request) {
     const propuestas = lista
       .map((x) => x.product)
       .filter((p) => p.nutritional_information?.calories != null && p.nutritional_information.protein != null)
+      // El mismo producto sale a veces repetido (otro formato de venta).
+      .filter((p, k, ps) => ps.findIndex((q) => q.name === p.name) === k)
       .slice(0, 4)
       .map((p) => {
         const n = p.nutritional_information!;
-        // El envase solo si es de peso fijo («Tarrina» de 0,24 kg → 1 tarrina ≈ 240 g).
-        const envase = p.packaging && p.unit_size && !p.is_variable_weight ? { unidad: p.packaging.toLowerCase(), gramos: Math.round(p.unit_size * 1000) } : undefined;
+        // El envase solo si es una pieza de peso fijo («Tarrina» de 0,24 kg → 1 tarrina ≈ 240 g); un «Pack-3» no sirve.
+        const envase = p.packaging && !/pack|\d/i.test(p.packaging) && p.unit_size && !p.is_variable_weight ? { unidad: p.packaging.toLowerCase(), gramos: Math.round(p.unit_size * 1000) } : undefined;
         return {
           nombre: p.name,
           kcal: redondo(n.calories, 0)!,
